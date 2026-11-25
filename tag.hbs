@@ -20,6 +20,12 @@
     the strip /blog has. Later pages load in after it (infinite scroll). --}}
 <main class="gh-main gh-outer">
 	<div class="gh-inner">
+	{{!-- The /blog level switches (assets/js/levels.js), for the levels this tag has. --}}
+	<div class="gh-levels" role="group" aria-label="{{t "Level"}}">
+		{{#get "posts" filter="tag:{{tag.slug}}+tag:hash-nivel-1" limit="1" fields="id"}}{{#if posts}}<button class="gh-level-switch" type="button" role="switch" aria-checked="true" data-level="hash-nivel-1">{{t "level"}} 1</button>{{/if}}{{/get}}
+		{{#get "posts" filter="tag:{{tag.slug}}+tag:hash-nivel-2" limit="1" fields="id"}}{{#if posts}}<button class="gh-level-switch" type="button" role="switch" aria-checked="true" data-level="hash-nivel-2">{{t "level"}} 2</button>{{/if}}{{/get}}
+		{{#get "posts" filter="tag:{{tag.slug}}+tag:hash-nivel-3" limit="1" fields="id"}}{{#if posts}}<button class="gh-level-switch" type="button" role="switch" aria-checked="true" data-level="hash-nivel-3">{{t "level"}} 3</button>{{/if}}{{/get}}
+	</div>
 	<div class="gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
 		<div class="gh-topic-content gh-feed">
 			{{#foreach posts}}

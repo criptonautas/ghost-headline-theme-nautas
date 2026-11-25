@@ -1,4 +1,4 @@
-/* /blog level switches (index.hbs): every level on at first; each switch
+/* Level switches on /blog (index.hbs) and tag pages (tag.hbs): every level on at first; each switch
  * takes its level out of the list or brings it back. Cards carry the class
  * Ghost gives them for their internal tag (tag-hash-nivel-N); the choice is a
  * class per hidden level on the list, so cards that infinite scroll adds later

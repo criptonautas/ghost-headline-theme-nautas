@@ -99,6 +99,13 @@
                 "group": "homepage",
                 "description": "Discourse topics or posts beside the home and tag pages. Needs CORS on the forum."
             },
+            "community_blocks": {
+                "type": "select",
+                "options": ["Random", "Latest", "Most replies"],
+                "default": "Random",
+                "group": "post",
+                "description": "Order of the forum topics under posts and on the blog."
+            },
             "community_hidden_categories": {
                 "type": "text",
                 "default": "",

@@ -1,4 +1,4 @@
-{{!-- Latest forum topics as horizontal cards. Post templates pass the primary
+{{!-- Forum topics as horizontal cards, in the "Community blocks" order. Post templates pass the primary
     tag (category=): the forum category with that slug, after the
     comments. Without them - /blog - the latest topics from the whole forum.
     Filled by assets/js/community-sidebar.js from the forum's public JSON
@@ -18,6 +18,7 @@
 {{#if @custom.discourse_url}}
 <section class="gh-community-related{{#if strip}} gh-community-strip{{/if}}" aria-labelledby="gh-community-related-title"{{#if strip}} aria-busy="true" data-count="6"{{else}} hidden{{#if count}} data-count="{{count}}"{{/if}}{{/if}}
     data-category="{{category}}"
+    data-order="{{#match @custom.community_blocks "Latest"}}latest{{else}}{{#match @custom.community_blocks "Most replies"}}replies{{else}}random{{/match}}{{/match}}"
     data-label-reply="{{t "reply"}}"
     data-label-replies="{{t "replies"}}">
     {{!-- The strip is a card in a list and keeps the small heading with the

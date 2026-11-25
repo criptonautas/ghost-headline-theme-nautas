@@ -132,13 +132,14 @@
         taboo: 55
     };
 
-    var categoryTop = function (slug) {
+    // kind: 'top' (all time, the default) or 'latest'.
+    var categoryTop = function (slug, kind) {
         var id = CATEGORY[slug];
         if (!id) {
             return Promise.reject(new Error('no category'));
         }
         var path = '/c/' + id;
-        return getJSON(path + '/l/top.json?period=all').then(function (body) {
+        return getJSON(path + (kind === 'latest' ? '/l/latest.json' : '/l/top.json?period=all')).then(function (body) {
             return {body: body, path: path};
         });
     };
@@ -635,32 +636,48 @@
     };
 
     // Posts: the primary tag's forum category (CATEGORY). /blog passes none:
-    // the whole forum's top. No topics or no answer: it keeps `hidden`.
+    // the whole forum's. No topics or no answer: it keeps `hidden`.
+    // data-order (the "Community blocks" setting): random picks from the top
+    // topics, replies sorts them by replies, latest reads the latest instead.
     if (related) {
         var category = related.getAttribute('data-category') || '';
         var count = parseInt(related.getAttribute('data-count'), 10) || RELATED;
+        var order = related.getAttribute('data-order') || 'random';
+        var kind = order === 'latest' ? 'latest' : 'top';
         // The home strip shows from the start: without topics it goes.
         var none = function () {
             related.hidden = true;
         };
         if (SLUG.test(category)) {
-            var path = PAGES.top;
+            var path = kind === 'latest' ? PAGES.topics : PAGES.top;
+            var global = kind === 'latest' ? GLOBAL.modes.topics : GLOBAL.modes.top;
             // The strip and a tag page's block stand in for an aside, so a tag
             // with no forum category gets the whole forum's, as the aside does.
             var strip = related.classList.contains('gh-community-strip') || document.body.classList.contains('tag-template');
-            (category ? categoryTop(category).then(function (found) {
+            (category ? categoryTop(category, kind).then(function (found) {
                 path = found.path;
                 return found.body;
             }, function (error) {
-                return strip ? getJSON(GLOBAL.modes.top) : Promise.reject(error);
-            }) : getJSON(GLOBAL.modes.top)).then(function (body) {
+                return strip ? getJSON(global) : Promise.reject(error);
+            }) : getJSON(global)).then(function (body) {
                 return readable(topics(body));
             }).then(function (entries) {
-                entries = entries
-                    .filter(function (entry) {
-                        return entry.url && entry.title;
-                    })
-                    .slice(0, count);
+                entries = entries.filter(function (entry) {
+                    return entry.url && entry.title;
+                });
+                if (order === 'random') {
+                    for (var i = entries.length - 1; i > 0; i--) {
+                        var j = Math.floor(Math.random() * (i + 1));
+                        var swap = entries[i];
+                        entries[i] = entries[j];
+                        entries[j] = swap;
+                    }
+                } else if (order === 'replies') {
+                    entries.sort(function (a, b) {
+                        return b.replies - a.replies;
+                    });
+                }
+                entries = entries.slice(0, count);
                 if (!entries.length) {
                     none();
                     return;

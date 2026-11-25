@@ -3151,7 +3151,7 @@ body:not(.home-template) .gh-listing .gh-card {
   }
 }
 
-/* /blog: the level switches (index.hbs, assets/js/levels.js) above the list,
+/* /blog and tag pages: the level switches (assets/js/levels.js) above the list,
    a small track and knob before each label, in the ink of the page; the
    cards of the levels switched off leave the list. */
 .gh-levels {
@@ -4999,12 +4999,36 @@ h5 {
   list-style: none;
 }
 
+/* A framed card each, clickable whole: the title's link covers it, the
+   latest titles stay their own links above it. */
 .custom-archive .loop-wrap.is-tags .item.is-channel {
   display: flex;
+  position: relative;
   align-items: flex-start;
   gap: 2rem;
-  margin: 0;
-  padding: 2.8rem 0;
+  margin: 0 0 1.6rem;
+  padding: 2.8rem;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: 1.2rem;
+  background-color: var(--cn-ui-soft);
+  transition: border-color 0.15s;
+}
+
+.custom-archive .loop-wrap.is-tags .item.is-channel:hover,
+.custom-archive .loop-wrap.is-tags .item.is-channel:focus-within {
+  border-color: color-mix(in srgb, var(--color-base) 40%, transparent);
+}
+
+.custom-archive .is-channel .item-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.custom-archive .is-channel .item-latest a {
+  position: relative;
+  z-index: 1;
 }
 
 .custom-archive .is-channel .item-icon {
@@ -5219,7 +5243,7 @@ h5 {
 @media screen and (max-width: 480px) {
   .custom-archive .loop-wrap.is-tags .item.is-channel {
     gap: 1.4rem;
-    padding: 2.2rem 0;
+    padding: 2rem 1.6rem;
   }
 
   .custom-archive .is-channel .item-icon {
