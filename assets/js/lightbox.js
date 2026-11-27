@@ -14,6 +14,9 @@
  * desktop.
  */
 function lightbox(trigger) {
+    // The shared main.js asks for card images as direct children; they now
+    // come inside a <picture>, so any depth.
+    trigger = trigger.replace(/\s*>\s*/g, ' ');
     var isImageCard = function (el) {
         return !!el && (el.classList.contains('kg-image-card') || el.classList.contains('kg-gallery-card'));
     };

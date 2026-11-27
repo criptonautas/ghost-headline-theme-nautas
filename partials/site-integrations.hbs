@@ -5,8 +5,6 @@
     place="head": inside <head>, before {{ghost_head}} (default.hbs).
     place="foot": end of <body> (site-structure/site-scripts.hbs). --}}
 {{#match place "head"}}
-{{!-- BTCPay paywall. --}}
-<script src='https://pay.criptonautas.co/plugins/Ftaic9XyP8AYSuMKrU2bxw7PrAn9DZjyJKGY62BXThy1/ghost/public/paywall/btcpay-ghost-paywall.js'></script>
 {{!-- Webmention receiving endpoint. {{ghost_head}} emits Ghost's own
     (/webmentions/receive/), but Ghost exposes received mentions on the
     Admin API only, so a theme cannot render them - webmentions.js reads
