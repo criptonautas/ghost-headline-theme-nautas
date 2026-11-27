@@ -83,10 +83,10 @@ resuelven las páginas propias de arriba y BTCPay.
 | Ajuste | |
 | --- | --- |
 | `discourse_url` | Foro para comentarios, reacciones, listas de la comunidad y propinas. Vacío los apaga |
-| `discourse_comments`, `discourse_reactions` | Activa cada uno |
+| `forum_on_posts` | Comentarios y reacciones, uno de los dos, o nada |
 | `community_sidebar` | Qué lista el aside de la comunidad |
 | `monero_tips_username` | Cuenta del foro que recibe las propinas. Vacío las oculta |
-| `search_host`, `search_key` | Host de Typesense y clave **solo de búsqueda**. Vacío: la búsqueda de Ghost |
+| `search` | Host de Typesense y clave **solo de búsqueda**, separados por un espacio. Vacío: la búsqueda de Ghost |
 | `peertube_source` | URL de PeerTube para la página de videos, opcionalmente `\| ids de categoría` |
 | `newsletter_form` | Dirección del formulario de Keila para las tarjetas de suscripción |
 | `feedback_webhook` | Webhook de n8n para la pestaña de feedback |

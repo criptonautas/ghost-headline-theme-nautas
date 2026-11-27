@@ -50,15 +50,9 @@
                 "default": "https://comunidad.criptonautas.co",
                 "description": "Discourse forum URL for comments, reactions, the community lists and tips. Empty turns them all off."
             },
-            "search_host": {
+            "search": {
                 "type": "text",
-                "default": "typesense.criptonautas.co",
-                "description": "Typesense host for the search modal. Empty: Ghost's own search."
-            },
-            "search_key": {
-                "type": "text",
-                "default": "8hPtZRIeBeU4MM7c6Fy9viwynvG1F2F4",
-                "description": "Typesense search-only key. Never an admin key: it is public."
+                "description": "Typesense host and search-only key, a space between. Empty: Ghost's search."
             },
             "github_url": {
                 "type": "text",
@@ -70,16 +64,12 @@
                 "default": "(no estamos en Discord)",
                 "description": "Short line under the footer icons."
             },
-            "discourse_comments": {
-                "type": "boolean",
-                "default": true,
-                "group": "post"
-            },
-            "discourse_reactions": {
-                "type": "boolean",
-                "default": true,
+            "forum_on_posts": {
+                "type": "select",
+                "options": ["Comments and reactions", "Comments", "Reactions", "Off"],
+                "default": "Comments and reactions",
                 "group": "post",
-                "description": "Emoji reactions from the post's forum topic."
+                "description": "The forum topic's comments and emoji reactions under posts."
             },
             "monero_tips_username": {
                 "type": "text",

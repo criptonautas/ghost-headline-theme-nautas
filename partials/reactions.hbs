@@ -7,7 +7,7 @@
     them on that post or page. --}}
 {{#has tag="#sin-reacciones"}}{{else}}
 {{#if @custom.discourse_url}}
-{{#if @custom.discourse_reactions}}
+{{#match @custom.forum_on_posts "!=" "Off"}}{{#match @custom.forum_on_posts "!=" "Comments"}}
 <div class="gh-reactions" hidden data-embed-url="{{url absolute="true"}}">
     <div class="gh-reactions-list" role="group" aria-label="{{t "Reactions"}}">
         <button class="gh-reaction" type="button" data-reaction="heart" aria-pressed="false"><span>❤️</span><span class="gh-reaction-count"></span></button>
@@ -24,7 +24,7 @@
         <form method="dialog"><button class="gh-reactions-close">{{t "Close"}}</button></form>
     </dialog>
 </div>
-{{/if}}
+{{/match}}{{/match}}
 
 {{!-- Monero tip pill; revealed by assets/js/monero-tip.js. --}}
 {{#if @custom.monero_tips_username}}

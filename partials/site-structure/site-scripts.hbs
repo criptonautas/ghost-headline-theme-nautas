@@ -14,8 +14,8 @@
 <script type="speculationrules">
 {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": ["/ghost/*", "/members/*", "/r/*", "/*\\?*"]}}, {"not": {"selector_matches": "[target=_blank], [data-portal], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}
 </script>
-{{#if @custom.search_host}}
-<script src="{{asset "js/search-config.js"}}" data-host="{{@custom.search_host}}" data-key="{{@custom.search_key}}"></script>
+{{#if @custom.search}}
+<script src="{{asset "js/search-config.js"}}" data-search="{{@custom.search}}"></script>
 {{! Search modal: InstantSearch.js over Typesense, one query across the blog
     (only with the "Search host" setting; without it, Ghost's own search)
     and the forum collections. The two vendor bundles are served from the theme

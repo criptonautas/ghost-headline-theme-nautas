@@ -3,8 +3,8 @@
  * carries sha256 hashes, so an inline block stops running the moment anyone
  * edits it, and the search then boots with no nodes and no key.
  *
- * Host and key come from the "Search host" and "Search key" theme settings,
- * on this script's tag (site-scripts.hbs). The key is search-only and public
+ * Host and key come from the "Search" theme setting, "host key", on this
+ * script's tag (site-scripts.hbs). The key is search-only and public
  * by design - never an admin key. It must be scoped to every collection below:
  *
  *   curl -X POST https://typesense.criptonautas.co/keys \
@@ -13,12 +13,13 @@
  *          "actions":["documents:search"],
  *          "collections":["ghost","discourse_posts","mushin"]}'
  */
+var __nautasSearch = (document.currentScript.getAttribute('data-search') || '').trim().split(/\s+/);
 window.__NAUTAS_SEARCH_CONFIG__ = {
     typesenseNodes: [{
-        host: document.currentScript.getAttribute('data-host'),
+        host: __nautasSearch[0],
         protocol: 'https'
     }],
-    typesenseApiKey: document.currentScript.getAttribute('data-key'),
+    typesenseApiKey: __nautasSearch[1] || '',
 
     // Ghost posts, filled by @magicpages/ghost-typesense (indexer only - its
     // own search UI is not used).
