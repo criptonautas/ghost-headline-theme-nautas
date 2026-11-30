@@ -336,24 +336,15 @@ body {
 .cn-audio-play {
     width: 4rem;
     height: 4rem;
+    /* A flat outline in the ink: the frame and shadow are the card's. */
     border: 2px solid var(--color-base);
     border-radius: 50%;
-    background: var(--ghost-accent-color);
-    box-shadow: 2px 2px 0 var(--color-base);
-    color: var(--color-bg);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    background: transparent;
+    color: var(--color-base);
 }
 
-/* Pressed in, onto its shadow. */
-.cn-audio-play:active {
-    transform: translate(2px, 2px);
-    box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cn-audio-play {
-        transition: none;
-    }
+.cn-audio-play:hover {
+    background: var(--cn-ui-line);
 }
 
 .cn-audio-play > span {
