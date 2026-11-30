@@ -787,15 +787,26 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
     align-items: center;
     height: 100%;
     padding: 1.2rem;
-    border: 1px solid var(--color-border, var(--color-light-gray));
-    border-radius: 0.77rem;
+    /* The post cards' ink frame, hard shadow and lift (screen.css). */
+    border: 2px solid var(--color-base);
+    border-radius: 1rem;
     background-color: var(--color-bg);
+    box-shadow: var(--cn-shadow);
     color: inherit;
     text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.gh-community-card-link:hover {
-    border-color: var(--color-base);
+.gh-community-card-link:hover,
+.gh-community-card-link:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-community-card-link {
+        transition: none;
+    }
 }
 
 .gh-community-card-link:focus-visible {
@@ -1005,34 +1016,10 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
     }
 }
 
-/* The forum's cards in the list: the articles' frame and hard shadow
-   (--cn-shadow) inverted - in the page's colour on the sunken ground, and
-   cast to the other side, so they read as another kind of card. */
-.gh-feed > .gh-community-strip .gh-community-card-link {
-    border: 2px solid var(--color-bg);
-    border-radius: 1rem;
-    box-shadow: -4px 4px 0 var(--color-bg);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.gh-feed > .gh-community-strip .gh-community-card-link:hover,
-.gh-feed > .gh-community-strip .gh-community-card-link:focus-visible {
-    border-color: var(--color-bg);
-    transform: translate(2px, -2px);
-    box-shadow: -6px 6px 0 var(--color-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .gh-feed > .gh-community-strip .gh-community-card-link {
-        transition: none;
-    }
-}
-
-/* Room for that shadow on the left and the lift on top, which the row's
-   overflow would clip. */
+/* Room for the cards' shadow and lift, which the row's overflow would clip. */
 .gh-feed > .gh-community-strip .gh-carousel {
-    padding: 0.4rem 0.8rem 1.2rem 0.8rem;
-    scroll-padding-inline-start: 0.8rem;
+    padding: 0.4rem 0.8rem 1.2rem 0.4rem;
+    scroll-padding-inline-start: 0.4rem;
 }
 
 .gh-community-strip .gh-community-cards {
