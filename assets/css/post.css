@@ -971,7 +971,7 @@ html[data-theme="dark"] .gh-cover-caption {
 }
 
 /* As wide as the figures (the main column, not the 61rem text measure), and
-   the paragraphs' size, which a list loses to .gh-content > ol's inherit. */
+   the paragraphs' size. */
 .gh-content.gh-canvas > ol.cn-proceso {
     max-width: none;
     font-size: 1.7rem;

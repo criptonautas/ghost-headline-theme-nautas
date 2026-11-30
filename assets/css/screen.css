@@ -3431,9 +3431,42 @@ body:not(.home-template) .gh-listing .gh-card .gh-card-link:nth-child(even) {
   transform: none;
 }
 
-blockquote.twitter-tweet {
-  font-size: 133%;
-  max-width: 777px;
+/* Embedded tweets: Ghost's oEmbed quote (the widget never renders), as a
+   card a step under the paragraphs' size. */
+.gh-content blockquote.twitter-tweet {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.8rem 2.2rem;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: 1.2rem;
+  background-color: var(--cn-ui-soft);
+  color: var(--color-base);
+  font-family: var(--font-sans);
+  font-size: 1.65rem;
+  line-height: 1.55;
+}
+
+.gh-content blockquote.twitter-tweet p {
+  margin: 0 0 1.2rem;
+}
+
+.gh-content blockquote.twitter-tweet > a,
+.gh-content blockquote.twitter-tweet p ~ a:last-child {
+  color: var(--color-secondary-text);
+  font-size: 1.35rem;
+}
+
+@media screen and (max-width: 767px) {
+  .gh-content blockquote.twitter-tweet {
+    padding: 1.4rem 1.6rem;
+    font-size: 1.7rem;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .gh-content blockquote.twitter-tweet {
+    font-size: 1.95rem;
+  }
 }
 
 .comunidad-comments {
@@ -3648,6 +3681,47 @@ html[data-theme="dark"] hr {
 /* padding on lists */
 .gh-content li+li {
   padding-top: 1.83rem;
+}
+
+/* Article lists: numbers in a thin circle, bullets as a dash, both in the
+   muted ink. Floated rather than absolute, so they follow li+li's padding.
+   list-item is the browser's own counter: it honours <ol start>. */
+.gh-content > ol:not(.cn-proceso),
+.gh-content > ul {
+  padding-left: 2.4em;
+}
+
+.gh-content > ol:not(.cn-proceso) > li:not(.kg-nested-list-item),
+.gh-content > ul > li:not(.kg-nested-list-item) {
+  list-style: none;
+}
+
+.gh-content > ol:not(.cn-proceso) > li:not(.kg-nested-list-item)::before {
+  content: counter(list-item);
+  display: grid;
+  float: left;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0.28em 0 0 -2.1em;
+  border: 1px solid var(--cn-ui-line);
+  border-radius: 50%;
+  background-color: var(--cn-ui-soft);
+  color: var(--color-secondary-text);
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.gh-content > ul > li:not(.kg-nested-list-item)::before {
+  content: "\2014";
+  float: left;
+  width: 1.4em;
+  margin-left: -1.7em;
+  color: var(--color-secondary-text);
+  font-family: var(--font-sans);
 }
 
 .gh-content li {
@@ -4255,10 +4329,6 @@ blockquote.kg-blockquote-alt {
     margin-left: auto;
     margin-right: auto;
   }
-}
-
-.gh-content>ol {
-  font-size: inherit;
 }
 
 .kg-card .kg-bookmark-card {
