@@ -336,15 +336,10 @@ body {
 .cn-audio-play {
     width: 4rem;
     height: 4rem;
-    /* A flat outline in the ink: the frame and shadow are the card's. */
-    border: 2px solid var(--color-base);
+    /* Flat, in the accent: the frame and shadow are the card's. */
     border-radius: 50%;
-    background: transparent;
-    color: var(--color-base);
-}
-
-.cn-audio-play:hover {
-    background: var(--cn-ui-line);
+    background: var(--ghost-accent-color);
+    color: var(--color-bg);
 }
 
 .cn-audio-play > span {
