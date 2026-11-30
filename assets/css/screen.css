@@ -5312,16 +5312,45 @@ h5 {
   }
 }
 
-@media screen and (max-width: 480px) {
+/* Phones: the icon in the top right corner, so the name, description and
+   titles take the card's whole width. */
+@media screen and (max-width: 767px) {
   .custom-archive .loop-wrap.is-tags .item.is-channel {
-    gap: 1.4rem;
+    display: block;
     padding: 2rem 1.6rem;
   }
 
   .custom-archive .is-channel .item-icon {
-    width: 4.4rem;
-    height: 4.4rem;
-    font-size: 2rem;
+    position: absolute;
+    top: 1.6rem;
+    right: 1.6rem;
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.9rem;
+  }
+
+  .custom-archive .is-channel .item-title,
+  .custom-archive .is-channel .item-content > small {
+    padding-right: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .custom-archive .loop-wrap.is-tags .item.is-channel {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .custom-archive .is-channel .item-icon {
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 3.4rem;
+    height: 3.4rem;
+    font-size: 1.6rem;
+  }
+
+  .custom-archive .is-channel .item-title,
+  .custom-archive .is-channel .item-content > small {
+    padding-right: 4rem;
   }
 }
 
