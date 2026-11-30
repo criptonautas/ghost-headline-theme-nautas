@@ -3450,8 +3450,10 @@ body:not(.home-template) .gh-listing .gh-card .gh-card-link:nth-child(even) {
   margin: 0 0 1.2rem;
 }
 
-.gh-content blockquote.twitter-tweet > a,
-.gh-content blockquote.twitter-tweet p ~ a:last-child {
+/* The date, on its own line under "— author (@handle)". */
+.gh-content blockquote.twitter-tweet > a {
+  display: block;
+  margin-top: 0.2rem;
   color: var(--color-secondary-text);
   font-size: 1.35rem;
 }
