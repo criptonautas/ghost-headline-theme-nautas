@@ -556,10 +556,31 @@
         body.setAttribute('aria-busy', 'true');
         dialog.showModal();
 
+        // A later card may have been opened meanwhile.
+        var current = function () {
+            return dialog.open && dialog.querySelector('.gh-community-dialog-out').href === entry.url;
+        };
+        // The search's reader, as the aside uses it: who wrote it, the post,
+        // the AI summary and who replied. Without the search, the post alone.
+        var R = window.NautasTopicReader;
+        body.classList.toggle('ns__reader-topic', !!R);
+        dialog.querySelector('.gh-community-dialog-meta').hidden = !!R;
+
         getJSON('/t/' + entry.id + '.json', entry.locked).then(function (topic) {
             var first = topic && topic.post_stream && topic.post_stream.posts && topic.post_stream.posts[0];
-            // A later card may have been opened meanwhile.
-            if (first && first.cooked && dialog.open && dialog.querySelector('.gh-community-dialog-out').href === entry.url) {
+            if (!first || !current()) {
+                return;
+            }
+            if (R) {
+                var form = plurals && plurals.select(entry.replies) === 'one' ? labels.one : labels.other;
+                R.fill({
+                    id: first.id,
+                    topic_id: entry.id,
+                    reply_count: entry.replies,
+                    replies_label: entry.replies ? entry.replies + ' ' + form : '',
+                    text: ''
+                })(body, current);
+            } else if (first.cooked) {
                 body.replaceChildren(window.NautasForumHTML.render(first.cooked, ORIGIN, 'gh-community-emoji'));
             }
         }).then(null, function () {}).then(function () {

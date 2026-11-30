@@ -864,6 +864,20 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
     flex-direction: column;
 }
 
+/* Phones: the whole screen, as the menu. */
+@media screen and (max-width: 767px) {
+    .gh-community-dialog {
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
 .gh-community-dialog::backdrop {
     background: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }

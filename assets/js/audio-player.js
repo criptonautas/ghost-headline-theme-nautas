@@ -43,7 +43,9 @@
         var place = function () {
             open(false);
             if (desktop.matches && sidebar && sidebar.isConnected && !sidebar.classList.contains('is-toc-empty')) {
-                sidebar.prepend(player);
+                // Under the TOC, which scrolls inside the column, so the player stays in reach.
+                var toc = sidebar.querySelector('.toc');
+                toc ? toc.after(player) : sidebar.prepend(player);
             } else if (marker.parentNode) {
                 marker.parentNode.insertBefore(player, marker.nextSibling);
             }
