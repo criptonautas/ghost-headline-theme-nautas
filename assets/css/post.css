@@ -273,9 +273,11 @@ body {
 
 .cn-audio-card {
     padding: 1.2rem 1.4rem;
-    border: 1px solid var(--cn-ui-line);
-    border-radius: 1.2rem;
+    /* The post cards' ink frame and hard shadow (screen.css); no lift, it is no link. */
+    border: 2px solid var(--color-base);
+    border-radius: 1rem;
     background: var(--cn-ui-soft);
+    box-shadow: var(--cn-shadow);
 }
 
 .cn-audio-top {
@@ -334,9 +336,24 @@ body {
 .cn-audio-play {
     width: 4rem;
     height: 4rem;
+    border: 2px solid var(--color-base);
     border-radius: 50%;
     background: var(--ghost-accent-color);
+    box-shadow: 2px 2px 0 var(--color-base);
     color: var(--color-bg);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Pressed in, onto its shadow. */
+.cn-audio-play:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cn-audio-play {
+        transition: none;
+    }
 }
 
 .cn-audio-play > span {
@@ -404,9 +421,10 @@ body {
     left: 0;
     z-index: 85;
     padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
-    border-width: 1px 0 0;
-    border-radius: 1.2rem 1.2rem 0 0;
+    border-width: 2px 0 0;
+    border-radius: 1rem 1rem 0 0;
     background: var(--color-bg);
+    box-shadow: none;
 }
 
 .cn-audio-open {
