@@ -611,7 +611,7 @@
 
 /* The row (carousel.css): most of a card on phones, two and a bit on
    tablets, three and a bit beside the community column. */
-.gh-channel-videos-list {
+.gh-channel-videos-list.gh-carousel {
     margin: 0;
     padding: 0.4rem 0.8rem 1.2rem 0.4rem;
     list-style: none;
@@ -620,13 +620,13 @@
 }
 
 @media screen and (min-width: 768px) {
-    .gh-channel-videos-list {
+    .gh-channel-videos-list.gh-carousel {
         grid-auto-columns: 45%;
     }
 }
 
 @media screen and (min-width: 1200px) {
-    .gh-channel-videos-list {
+    .gh-channel-videos-list.gh-carousel {
         grid-auto-columns: 30%;
     }
 }
