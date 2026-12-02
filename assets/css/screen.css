@@ -426,8 +426,10 @@ html[data-theme="dark"] .loop-wrap .item-image > img {
   display: none;
 }
 
+/* Captions' links: the shared CSS paints them --color-darker-gray, near
+   black, which vanished on the dark ground; the caption's own colour. */
 .gh-content figcaption a {
-  color: default !important;
+  color: inherit;
 }
 
 .gh-card-wrapper {
