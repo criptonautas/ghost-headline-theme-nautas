@@ -3,9 +3,9 @@
  *
  * The PeerTube category whose name is the tag's slug (bienestar, taboo...),
  * or every category on /blog,
- * gives five of the instance's own videos at random: the first large, the
- * other four in a list beside it. Play loads the player in place of the large
- * one; a video from the list takes its place and plays. As on /videos
+ * gives six of the instance's own videos at random, a row of cards; play
+ * loads the player in the card, and the one playing before gets its card
+ * back. As on /videos
  * (peertube-videos.js), nothing from the instance goes in through innerHTML
  * and the player only loads on play.
  */
@@ -25,8 +25,6 @@
 
     var slug = (section.getAttribute('data-category') || '').toLowerCase();
     var labelPlay = section.getAttribute('data-label-play') || 'Play';
-    var main = section.querySelector('.gh-channel-videos-main');
-    var caption = section.querySelector('.gh-channel-videos-caption');
     var list = section.querySelector('.gh-channel-videos-list');
     var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -102,10 +100,6 @@
         frame.focus();
     };
 
-    var watch = function (video) {
-        return origin + '/w/' + (/^\w+$/.test(video.shortUUID || '') ? video.shortUUID : video.uuid);
-    };
-
     var playIcon = function () {
         var icon = el('span', 'gh-video-icon');
         icon.setAttribute('aria-hidden', 'true');
@@ -113,81 +107,47 @@
         return icon;
     };
 
-    // The large one: its image and play button, and its title under it.
-    var show = function (video, autoplay) {
-        main.textContent = '';
-        var media = el('div', 'gh-video-media');
-        var button = el('button', 'gh-video-play');
+    // One card: the framed picture, its duration and title; a click puts the
+    // player in its place, and the one playing before gets its card back.
+    var playing = null;
+    var card = function (video) {
+        var item = el('li', 'gh-channel-videos-item');
+        var button = el('button', 'gh-channel-videos-pick');
         button.type = 'button';
         button.setAttribute('aria-label', labelPlay + ': ' + video.name);
-        button.appendChild(picture(path(video.previewPath) || path(video.thumbnailPath)));
-        button.appendChild(playIcon());
+        var thumb = el('span', 'gh-channel-videos-thumb');
+        thumb.appendChild(picture(path(video.previewPath) || path(video.thumbnailPath)));
+        thumb.appendChild(playIcon());
         var time = badge(video);
         if (time) {
-            button.appendChild(time);
+            thumb.appendChild(time);
         }
+        thumb.appendChild(el('span', 'gh-channel-videos-name', video.name));
+        button.appendChild(thumb);
+        item.appendChild(button);
         button.addEventListener('click', function () {
+            if (playing) {
+                playing.item.replaceWith(card(playing.video));
+            }
+            var media = el('div', 'gh-video-media');
+            item.replaceChildren(media);
+            playing = {item: item, video: video};
             play(video, media);
         });
-        media.appendChild(button);
-        main.appendChild(media);
-
-        // The title only: the player is right above it.
-        caption.textContent = video.name;
-
-        if (autoplay) {
-            play(video, media);
-        }
+        return item;
     };
 
     var render = function (videos) {
-        var current = videos[0];
-        show(current, false);
-
-        videos.slice(1).forEach(function (video) {
-            var item = el('li', 'gh-channel-videos-item');
-            var button = el('button', 'gh-channel-videos-pick');
-            button.type = 'button';
-            button.setAttribute('aria-label', labelPlay + ': ' + video.name);
-            // The thumbnail fills the item; the title sits over its foot.
-            var thumb = el('span', 'gh-channel-videos-thumb');
-            thumb.appendChild(picture(path(video.previewPath) || path(video.thumbnailPath)));
-            thumb.appendChild(playIcon());
-            var time = badge(video);
-            if (time) {
-                thumb.appendChild(time);
-            }
-            thumb.appendChild(el('span', 'gh-channel-videos-name', video.name));
-            button.appendChild(thumb);
-            item.appendChild(button);
-            list.appendChild(item);
-            button.addEventListener('click', function () {
-                // The one playing moves into the list in the picked one's place.
-                var picked = video;
-                video = current;
-                current = picked;
-                button.setAttribute('aria-label', labelPlay + ': ' + video.name);
-                thumb.querySelector('img').src = path(video.previewPath) || path(video.thumbnailPath) || '';
-                var old = thumb.querySelector('.gh-video-badge');
-                if (old) {
-                    old.remove();
-                }
-                var next = badge(video);
-                if (next) {
-                    thumb.insertBefore(next, thumb.querySelector('.gh-channel-videos-name'));
-                }
-                thumb.querySelector('.gh-channel-videos-name').textContent = video.name;
-                show(current, true);
-            });
+        videos.forEach(function (video) {
+            list.appendChild(card(video));
         });
-
         section.hidden = false;
     };
 
-    // No category (/blog): from all. No random sort in the API: five drawn
+    // No category (/blog): from all. No random sort in the API: six drawn
     // from the newest 100 (its maximum page), as /videos does.
     var NEWEST = '&count=100&sort=-publishedAt&isLocal=true&nsfw=false&skipCount=true';
-    var SHOWN = 5;
+    var SHOWN = 6;
     (slug ? get('/api/v1/videos/categories') : Promise.resolve(null)).then(function (categories) {
         if (!slug) {
             return get('/api/v1/videos?' + NEWEST.slice(1));
