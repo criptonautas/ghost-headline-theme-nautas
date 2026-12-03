@@ -413,6 +413,16 @@ body {
     box-shadow: none;
 }
 
+/* Tablets: a tab from the left edge to the chat's, which keeps its corner
+   (chat.css: 1.6rem in, 16rem wide), 1.2rem apart. */
+@media (min-width: 768px) {
+    .cn-audio.is-open .cn-audio-card {
+        right: calc(max(1.6rem, env(safe-area-inset-right)) + 16rem + 1.2rem);
+        left: max(1.6rem, env(safe-area-inset-left));
+        border-width: 2px 2px 0;
+    }
+}
+
 .cn-audio-open {
     padding-bottom: var(--cn-audio-panel-height);
 }

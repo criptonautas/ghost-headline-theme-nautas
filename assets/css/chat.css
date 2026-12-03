@@ -16,11 +16,10 @@ body.cn-audio-open .cn-chat {
     display: none;
 }
 
-/* Tablets: over the docked audio player instead of hidden under it. */
+/* Tablets: beside the docked audio player, which leaves it its corner (post.css). */
 @media (min-width: 768px) {
     body.cn-audio-open .cn-chat {
         display: block;
-        bottom: var(--cn-audio-panel-height);
     }
 }
 
