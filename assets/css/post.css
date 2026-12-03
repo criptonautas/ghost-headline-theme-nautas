@@ -413,14 +413,91 @@ body {
     box-shadow: none;
 }
 
-/* Tablets: a tab from the left edge to the chat's, which keeps its corner
-   (chat.css: 1.6rem in, 16rem wide), 1.2rem apart. */
+/* Tablets: one row as tall as the chat's tab, from the left edge to it
+   (chat.css: 1.6rem in, 16rem wide), 1.2rem apart: controls, time, minimize. */
 @media (min-width: 768px) {
     .cn-audio.is-open .cn-audio-card {
         right: calc(max(1.6rem, env(safe-area-inset-right)) + 16rem + 1.2rem);
         left: max(1.6rem, env(safe-area-inset-left));
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        height: 4rem;
+        padding: 0 0.8rem;
         border-width: 2px 2px 0;
     }
+
+    .cn-audio.is-open .cn-audio-top {
+        display: contents;
+    }
+
+    .cn-audio.is-open .cn-audio-source {
+        display: none;
+    }
+
+    .cn-audio.is-open .cn-audio-controls {
+        order: -1;
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .cn-audio.is-open .cn-audio-play {
+        width: 3.2rem;
+        height: 3.2rem;
+    }
+
+    .cn-audio.is-open .cn-audio-play svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .cn-audio.is-open .cn-audio-icon-button {
+        width: 3rem;
+        height: 3rem;
+    }
+}
+
+/* Minimized while it plays (audio-player.js): a tab like the chat's, bottom
+   left, with the time; it docks the card again. */
+.cn-audio-tab {
+    position: fixed;
+    bottom: 0;
+    left: max(1.6rem, env(safe-area-inset-left));
+    z-index: 85;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 4rem;
+    padding: 0 1.4rem;
+    border: 1px solid var(--cn-ui-line);
+    border-bottom: 0;
+    border-radius: 1.2rem 1.2rem 0 0;
+    background-color: var(--color-bg);
+    color: var(--color-base);
+    box-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.08);
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.cn-audio-tab svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--ghost-accent-color);
+    transform: rotate(180deg);
+}
+
+.cn-audio-tab:focus-visible {
+    outline: 2px solid var(--ghost-accent-color);
+    outline-offset: 2px;
+}
+
+/* Fixed bars on their own layer: tablets repainted them mid-scroll, a blink. */
+.cn-audio.is-open .cn-audio-card,
+.cn-audio-tab {
+    will-change: transform;
 }
 
 .cn-audio-open {

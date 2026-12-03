@@ -3418,7 +3418,46 @@ body:not(.home-template) .gh-listing .gh-card .gh-card-link:nth-child(even) {
   width: 100%;
   border: 0;
   border-radius: var(--border-radius);
-  background: var(--color-bg-alt);
+}
+
+/* While the forum app boots (discourse-embed.js adds .is-ready on its first
+   height): its splash - big dots on a grey of its own, by the OS theme - stays
+   out of sight, three quiet dots in the accent in its place. */
+#discourse-comments:not(.is-ready) {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+#discourse-comments:not(.is-ready) iframe {
+  position: absolute;
+  height: 1px !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#discourse-comments:not(.is-ready)::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 3.2rem;
+  border-radius: 50%;
+  background: var(--ghost-accent-color);
+  box-shadow: 1.6rem 0 0 var(--ghost-accent-color), 3.2rem 0 0 var(--ghost-accent-color);
+  animation: cn-comments-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes cn-comments-loading {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #discourse-comments:not(.is-ready)::before {
+    animation: none;
+  }
 }
 
 .white {

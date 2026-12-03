@@ -266,17 +266,26 @@
 
 @media (min-width: 768px) and (max-width: 991px) {
     /* Same order as the toggle, and just before it in the markup. */
-    #gh-head .gh-head-bar-feedback {
+    /* The theme toggle's 22px box beside it, centred on the same line; the
+       desktop rule above (34px, negative margins) set it 2px higher. */
+    #gh-head .gh-head-bar-feedback.gh-icon-btn {
         order: 4;
-        display: block;
+        display: grid;
+        place-items: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        margin: 0;
     }
 
-    /* The theme toggle's 22px beside it, not the desktop's 34. */
-    #gh-head .gh-head-bar-feedback,
     #gh-head .gh-head-bar-feedback svg {
         width: 2.2rem;
         height: 2.2rem;
-        padding: 0;
+    }
+
+    /* Two icons side by side: the toggle's hairline only split them. */
+    #gh-head .gh-head-bar-feedback + .gh-head-bar-toggle {
+        padding-left: 0;
+        border-left: 0;
     }
 
     #gh-head .gh-head-search-field {

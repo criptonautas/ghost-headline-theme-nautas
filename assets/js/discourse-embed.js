@@ -46,6 +46,10 @@
             script.async = true;
             script.src = window.DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
             document.head.appendChild(script);
+            // Shown anyway if the forum never reports its height.
+            setTimeout(function () {
+                container.classList.add('is-ready');
+            }, 15000);
         };
         // From 70% of the page on, so the forum app is up by the time the
         // reader reaches the comments. Short posts, and links to #comments,
@@ -102,6 +106,8 @@
             var height = Math.ceil(Number(event.data.height));
             if (frame && height > 0) {
                 frame.style.height = height + 'px';
+                // The thread is drawn: out with the loader (screen.css).
+                container.classList.add('is-ready');
                 // embed.js sets scrolling="yes" for fullApp. Tall enough now, and a
                 // frame that can scroll holds on to the wheel over it.
                 frame.scrolling = 'no';

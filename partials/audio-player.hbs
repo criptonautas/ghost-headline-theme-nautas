@@ -22,5 +22,7 @@
                 <button class="cn-audio-rate" type="button" aria-label="{{t "Playback speed"}}" data-label="{{t "Playback speed"}}">1×</button>
             </div>
         </div>
+        {{!-- Minimized while it plays: a tab like the chat's, bottom left, back to the docked card. --}}
+        <button class="cn-audio-tab" type="button" aria-label="{{t "Expand audio player"}}" hidden>{{> "icons/phosphor/caret-down"}} <span data-current>0:00</span></button>
     </section>
 </template>

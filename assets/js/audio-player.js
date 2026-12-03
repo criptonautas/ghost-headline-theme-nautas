@@ -15,6 +15,7 @@
         var play = player.querySelector('.cn-audio-play');
         var seek = player.querySelector('.cn-audio-seek');
         var rate = player.querySelector('.cn-audio-rate');
+        var tab = player.querySelector('.cn-audio-tab');
         var marker = document.createComment('audio-player');
         var sidebar = document.getElementById('sidebar-toc');
         var desktop = window.matchMedia('(min-width: 992px)');
@@ -35,9 +36,15 @@
             player.classList.toggle('is-open', on);
             document.body.classList.toggle('cn-audio-open', on);
             document.body.style.setProperty('--cn-audio-panel-height', on ? box.offsetHeight + 'px' : '');
+            showTab();
             if (focus) {
                 (on ? player.querySelector('.cn-audio-close') : play).focus({preventScroll: true});
             }
+        };
+
+        // Started, minimized and not over yet: the tab brings the card back.
+        var showTab = function () {
+            tab.hidden = desktop.matches || player.classList.contains('is-open') || !audio.currentTime || audio.ended;
         };
 
         var place = function () {
@@ -62,7 +69,9 @@
             var duration = Number.isFinite(audio.duration) ? audio.duration : known;
             seek.max = String(duration);
             seek.value = String(audio.currentTime);
-            player.querySelector('[data-current]').textContent = time(audio.currentTime);
+            player.querySelectorAll('[data-current]').forEach(function (node) {
+                node.textContent = time(audio.currentTime);
+            });
             player.querySelector('[data-duration]').textContent = time(duration);
         };
 
@@ -70,10 +79,14 @@
             player.classList.toggle('is-playing', !audio.paused && !audio.ended);
             play.setAttribute('aria-label', play.getAttribute(audio.paused ? 'data-label-play' : 'data-label-pause'));
             update();
+            showTab();
         };
 
         player.querySelector('.cn-audio-close').addEventListener('click', function () {
             open(false, true);
+        });
+        tab.addEventListener('click', function () {
+            open(true, true);
         });
         play.addEventListener('click', function () {
             if (audio.paused) {

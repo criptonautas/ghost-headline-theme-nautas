@@ -66,6 +66,8 @@ body:has(.cn-chat.is-open) .gh-to-top {
     opacity: 1;
     visibility: visible;
     transform: none;
+    /* Its own layer, as the docked audio (post.css): no blink mid-scroll. */
+    will-change: transform;
 }
 
 .cn-chat-pill:hover,
