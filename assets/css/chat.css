@@ -3,8 +3,8 @@
    (post.css) with the last three posters, the label and the time of the last
    message. anonist is only his mask, a doorbell: hidden at rest, it pops up
    over the tab when a new message arrives (community.css styles him). Open,
-   the panel takes the tab's place. Under 992px the tab drops the time and
-   the panel is a full sheet. */
+   the panel takes the tab's place. Under 992px the tab drops the time; the
+   panel is a full sheet on phones and floats on tablets. */
 .cn-chat {
     position: fixed;
     right: max(3.2rem, env(safe-area-inset-right));
@@ -14,6 +14,14 @@
 
 body.cn-audio-open .cn-chat {
     display: none;
+}
+
+/* Tablets: over the docked audio player instead of hidden under it. */
+@media (min-width: 768px) {
+    body.cn-audio-open .cn-chat {
+        display: block;
+        bottom: var(--cn-audio-panel-height);
+    }
 }
 
 /* Above the fixed header (z-index 90) so the phone sheet's close button is reachable. */
@@ -520,7 +528,9 @@ body:has(.cn-chat.is-open) .gh-to-top {
     /* About a fifth wider than its content needs: the touch target and
        presence of the usual floating chat buttons. */
     .cn-chat-pill {
+        justify-content: center;
         gap: 1rem;
+        min-width: 16rem;
         height: 4rem;
         padding: 0 2rem 0 1.4rem;
     }
@@ -541,6 +551,13 @@ body:has(.cn-chat.is-open) .gh-to-top {
         height: 40px;
     }
 
+    .cn-chat-compose {
+        padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* Phones: the panel is a full sheet. */
+@media (max-width: 767px) {
     .cn-chat-panel {
         position: fixed;
         inset: 0;
@@ -553,8 +570,12 @@ body:has(.cn-chat.is-open) .gh-to-top {
     .cn-chat-head {
         padding-top: max(1.2rem, env(safe-area-inset-top));
     }
+}
 
-    .cn-chat-compose {
-        padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
+/* Tablets: floating in its corner, larger than on desktop, under the bar. */
+@media (min-width: 768px) and (max-width: 991px) {
+    .cn-chat-panel {
+        width: min(44rem, calc(100vw - 3.2rem));
+        height: min(64rem, calc(100vh - var(--head-bar-height, 6.4rem) - 3.2rem));
     }
 }

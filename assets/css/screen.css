@@ -1106,7 +1106,8 @@ body .gh-read-next .gh-topic-content {
   }
 
   .gh-content {
-    max-width: min(70ch, 72vw);
+    /* Half of what 72vw left empty either side. */
+    max-width: min(80ch, 86vw);
     margin-inline: auto;
   }
 }

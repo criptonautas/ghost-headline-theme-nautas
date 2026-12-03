@@ -519,22 +519,22 @@ body.cn-audio-open .gh-to-top {
 }
 
 /* Tablet TOC (partials/toc-toggle.hbs, assets/js/toc.js): a round button
-   bottom left, on back to top's line and its size, the section's name kept
-   for screen readers only; the sidebar's list as a panel above it. Phones
-   keep the list in the page, desktop the column. */
+   top left, under the bar, back to top's size, the section's name kept for
+   screen readers only; the sidebar's list as a panel under it. Phones keep
+   the list in the page, desktop the column. */
 .gh-toc-toggle {
     display: none;
 }
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
     body {
-        --gh-toc-bottom: max(2rem, env(safe-area-inset-bottom));
+        --gh-toc-top: calc(var(--head-bar-height, 6.4rem) + 1.6rem);
     }
 
     .gh-toc-toggle:not([hidden]) {
         position: fixed;
         left: max(2rem, env(safe-area-inset-left));
-        bottom: var(--gh-toc-bottom);
+        top: var(--gh-toc-top);
         z-index: 80;
         display: grid;
         place-items: center;
@@ -573,11 +573,11 @@ body.cn-audio-open .gh-to-top {
     .gh-sidebar:not(.is-toc-empty) {
         position: fixed;
         left: max(2rem, env(safe-area-inset-left));
-        bottom: calc(var(--gh-toc-bottom) + 5.6rem);
+        top: calc(var(--gh-toc-top) + 5.6rem);
         z-index: 81;
         display: none;
         width: min(36rem, calc(100vw - 4rem));
-        max-height: 60vh;
+        max-height: min(60vh, calc(100vh - var(--gh-toc-top) - 7.6rem));
         margin: 0 !important;
         padding: 2.4rem;
         overflow-y: auto;
