@@ -106,8 +106,10 @@
             var height = Math.ceil(Number(event.data.height));
             if (frame && height > 0) {
                 frame.style.height = height + 'px';
-                // The thread is drawn: out with the loader (screen.css).
-                container.classList.add('is-ready');
+                // The thread is drawn, not the 1px boot frame: out with the loader (screen.css).
+                if (height > 100) {
+                    container.classList.add('is-ready');
+                }
                 // embed.js sets scrolling="yes" for fullApp. Tall enough now, and a
                 // frame that can scroll holds on to the wheel over it.
                 frame.scrolling = 'no';
