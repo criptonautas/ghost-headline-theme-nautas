@@ -107,12 +107,11 @@
         return icon;
     };
 
-    // One card: the framed picture, its duration and title. A click puts the
-    // player in its place - on tablets above the row, the whole width, its
-    // card out of the row meanwhile - and the one before gets its card back.
+    // One card: the framed picture, its duration and title. A click plays it
+    // above the row, the whole width, its card out of the row meanwhile; the
+    // one before gets its card back.
     var playing = null;
     var stage = null;
-    var wide = window.matchMedia('(min-width: 768px) and (max-width: 1199px)');
     var card = function (video) {
         var item = el('li', 'gh-channel-videos-item');
         var button = el('button', 'gh-channel-videos-pick');
@@ -129,24 +128,17 @@
         button.appendChild(thumb);
         item.appendChild(button);
         button.addEventListener('click', function () {
-            if (playing && playing.staged) {
-                playing.item.hidden = false;
-            } else if (playing) {
-                playing.item.replaceWith(card(playing.video));
+            if (playing) {
+                playing.hidden = false;
+            }
+            if (!stage) {
+                stage = el('div', 'gh-channel-videos-stage');
+                list.parentNode.insertBefore(stage, list);
             }
             var media = el('div', 'gh-video-media');
-            if (wide.matches) {
-                if (!stage) {
-                    stage = el('div', 'gh-channel-videos-stage');
-                    list.parentNode.insertBefore(stage, list);
-                }
-                stage.replaceChildren(media, el('h3', 'gh-channel-videos-caption', video.name));
-                item.hidden = true;
-                playing = {item: item, video: video, staged: true};
-            } else {
-                item.replaceChildren(media);
-                playing = {item: item, video: video};
-            }
+            stage.replaceChildren(media, el('h3', 'gh-channel-videos-caption', video.name));
+            item.hidden = true;
+            playing = item;
             play(video, media);
         });
         return item;

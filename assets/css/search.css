@@ -802,7 +802,10 @@ html.ns-open {
     justify-content: space-between;
     gap: 1.2rem;
     margin-top: 1.6rem;
-    padding: 1.2rem 0 1.6rem;
+    /* A bar of its own, the links in its middle: without the line they read as
+       sitting on the modal's bottom edge. */
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--ns-border);
     background: var(--ns-bg);
 }
 

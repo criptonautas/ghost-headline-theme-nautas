@@ -610,7 +610,7 @@
 }
 
 /* The row (carousel.css): most of a card on phones, two and a bit on
-   tablets, three and a bit beside the community column. */
+   tablets, under two beside the community column - a post card's width. */
 .gh-channel-videos-list.gh-carousel {
     margin: 0;
     padding: 0.4rem 0.8rem 1.2rem 0.4rem;
@@ -627,7 +627,7 @@
 
 @media screen and (min-width: 1200px) {
     .gh-channel-videos-list.gh-carousel {
-        grid-auto-columns: 30%;
+        grid-auto-columns: 52%;
     }
 }
 
@@ -660,8 +660,7 @@
 }
 
 /* The frame and lift of the post cards' images. */
-.gh-channel-videos-thumb,
-.gh-channel-videos-item > .gh-video-media {
+.gh-channel-videos-thumb {
     display: block;
     position: relative;
     overflow: hidden;
@@ -705,8 +704,7 @@
     outline-offset: 3px;
 }
 
-.gh-channel-videos-thumb img,
-.gh-channel-videos-item iframe {
+.gh-channel-videos-thumb img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -763,8 +761,8 @@
     color: var(--cn-on-violeta);
 }
 
-/* Tablets: the one playing above the row, the whole width (channel-videos.js),
-   its title under it; the rest of the row stays below to pick from. */
+/* The one playing above the row, the whole width (channel-videos.js), its
+   title under it; the rest of the row stays below to pick from. */
 .gh-channel-videos-stage {
     margin: 0 0 2rem;
 }

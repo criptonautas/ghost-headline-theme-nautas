@@ -9,6 +9,15 @@
    box to read as large as the theme toggle; at 40px it read larger. The
    negative margins keep its old 30px footprint: neither the bar's height nor
    the logo's room changes. */
+/* Hover: the accent, eased, where the theme toggle fills its icon. */
+#gh-head .cn-feedback-open.gh-icon-btn svg {
+    transition: fill 0.15s ease;
+}
+
+#gh-head .cn-feedback-open.gh-icon-btn:is(:hover, :focus-visible) svg {
+    fill: var(--ghost-accent-color);
+}
+
 #gh-head .cn-feedback-open.gh-icon-btn {
     flex: none;
     width: 34px;
