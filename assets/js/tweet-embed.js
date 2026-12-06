@@ -20,7 +20,11 @@
     };
 
     // Ids are snowflakes: milliseconds since Twitter's epoch in the high bits.
+    // Older ones (before November 2010, far shorter) carry no date.
     var date = function (id) {
+        if (id.length < 15) {
+            return '';
+        }
         try {
             var time = Number(BigInt(id) >> 22n) + 1288834974657;
             return new Date(time).toLocaleDateString(document.documentElement.lang || 'es', {year: 'numeric', month: 'short', day: 'numeric'});
