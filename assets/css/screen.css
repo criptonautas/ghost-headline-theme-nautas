@@ -3699,6 +3699,26 @@ html[data-theme="dark"] hr {
   height: 2rem;
 }
 
+/* Tweets (tweet-embed.js): the X mark, the post's own text at a step under
+   the paragraphs, its line breaks kept. */
+.cn-tweet-card .cn-redlib-card-mark svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cn-tweet-card .cn-redlib-card-title {
+  font-family: var(--font-sans);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  white-space: pre-line;
+}
+
+.cn-tweet-card .cn-redlib-card-title[hidden] {
+  display: none;
+}
+
 @media screen and (max-width: 480px) {
   .cn-redlib-card-link {
     gap: 1rem;
