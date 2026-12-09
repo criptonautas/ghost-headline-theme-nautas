@@ -42,7 +42,7 @@
                     <time class="gh-card-date" datetime="{{date updated_at format="YYYY-MM-DD"}}">{{date updated_at timeago="true"}}</time>
                     <span class="gh-card-reading">{{> "icons/phosphor/clock"}}{{reading_time minute="1 min" minutes="% min"}}</span>
                 </span>
-                {{comment_count class="gh-card-comments"}}
+                {{comment_count class="gh-card-comments" singular=(t "comment") plural=(t "comments")}}
             </footer>
         </div>
     </a>
