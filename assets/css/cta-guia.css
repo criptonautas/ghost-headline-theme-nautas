@@ -1,0 +1,133 @@
+/* CTA de la guía «Cripto sin intermediarios» (partials/cta-guia.hbs).
+   Alta en Keila con Friendly Captcha. Colores: tokens de brand.css. */
+
+.gh-content > .cn-cta[hidden] { display: none; }
+
+.cn-cta {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 2.4rem;
+    margin: 4rem 0 0;
+    padding: 2.4rem;
+    background: var(--cn-violeta-fill);
+    color: var(--cn-on-violeta);
+}
+
+.cn-cta-tapa { width: 100%; height: auto; margin: 0; }
+
+.cn-cta-cuerpo { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+
+.cn-cta-cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6rem;
+}
+
+.gh-content .cn-cta-titulo {
+    margin: 0;
+    padding: 0; /* el tema le pone padding-bottom a los h2 */
+    color: inherit;
+    font-family: var(--gh-font-heading);
+    font-size: 1.56em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.cn-cta-rotulo {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gh-content .cn-cta-bajada {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1em;
+    line-height: 1.55;
+}
+
+.cn-cta-form { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.4rem 0 0; }
+
+.cn-cta-label { font-family: var(--font-sans); font-size: 0.82em; font-weight: 700; }
+
+.cn-cta-fila { display: flex; gap: 0.8rem; }
+
+.cn-cta-email,
+.cn-cta-boton {
+    height: 2.75em;
+    margin: 0;
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-size: 0.95em;
+}
+
+.cn-cta-email {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.8em;
+    border: 2px solid var(--cn-paper);
+    background: var(--cn-paper);
+    color: var(--cn-ink);
+}
+
+.cn-cta-boton {
+    flex-shrink: 0;
+    padding: 0 1.2em;
+    border: 2px solid var(--cn-on-violeta);
+    background: var(--cn-ink);
+    color: var(--cn-paper);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cn-cta-email:focus-visible,
+.cn-cta-boton:focus-visible {
+    outline: 2px solid var(--cn-on-violeta);
+    outline-offset: 3px;
+}
+
+.cn-cta .frc-captcha { margin-top: 0.6rem; }
+
+.gh-content .cn-cta-nota {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.82em;
+    opacity: 0.85;
+}
+
+/* Móvil: tapa chica arriba, rótulo sobre el título, botón debajo del email */
+@media (max-width: 600px) {
+    .gh-content > .cn-cta { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    .cn-cta-tapa { width: 96px; }
+    .cn-cta-cabecera { flex-direction: column-reverse; gap: 0.6rem; }
+    .cn-cta-fila { flex-direction: column; }
+    .cn-cta-email { flex: none; }
+}
+
+/* Oscuro: el violeta de formas solo como filete; el texto nunca va sobre él */
+html[data-theme="dark"] .gh-content > .cn-cta {
+    background: var(--cn-ui-surface);
+    color: var(--cn-ui-text);
+    box-shadow: inset 0 0 0 2px var(--cn-violeta-tinta-formas);
+}
+
+html[data-theme="dark"] .cn-cta-email {
+    border-color: var(--cn-ui-line);
+    background: var(--cn-ui-bg);
+    color: var(--cn-ui-text);
+}
+
+html[data-theme="dark"] .cn-cta-boton {
+    border-color: var(--cn-violeta-fill);
+    background: var(--cn-violeta-fill);
+    color: var(--cn-on-violeta);
+}
+
+html[data-theme="dark"] .cn-cta-email:focus-visible,
+html[data-theme="dark"] .cn-cta-boton:focus-visible { outline-color: var(--cn-violeta-fill); }

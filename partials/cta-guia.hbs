@@ -1,0 +1,32 @@
+{{!-- CTA de la guía. Solo en posts y páginas con el tag #cta-guia, y nunca a miembros.
+    Sale oculto: assets/js/cta-guia.js lo muestra si no hay sesión en el foro,
+    lo mueve a un punto al azar del artículo y carga el widget del captcha. --}}
+
+<aside class="cn-cta" aria-labelledby="cn-cta-titulo" data-widget="{{asset "js/vendor/friendly-challenge.min.js"}}" hidden>
+  <img class="cn-cta-tapa" src="{{asset "images/tapa-guia.webp"}}" alt="{{t "Cover of the guide Crypto peer to peer (with no intermediaries)"}}" width="480" height="679" loading="lazy">
+
+  <div class="cn-cta-cuerpo">
+    <div class="cn-cta-cabecera">
+      <h2 class="cn-cta-titulo js-toc-ignore" id="cn-cta-titulo">{{t "Crypto peer to peer (with no intermediaries)"}}</h2>
+      <span class="cn-cta-rotulo">{{t "PDF · 6 pages"}}</span>
+    </div>
+
+    <p class="cn-cta-bajada">{{t "how to buy and sell, and why Bitcoin, Tether and Monero are made."}}</p>
+
+    {{!-- Keila: POST público, sin CSRF en formularios embebidos. --}}
+    <form class="cn-cta-form" method="post" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_BzLMaLXv{{else}}https://mails.criptonautas.co/forms/nfrm_weLJnLY5{{/match}}">
+      <label class="cn-cta-label" for="cn-cta-email">{{t "Your email"}}</label>
+      <div class="cn-cta-fila">
+        <input class="cn-cta-email" id="cn-cta-email" type="email" name="contact[email]" autocomplete="email" required>
+        <button class="cn-cta-boton" type="submit">{{t "Get the PDF"}}</button>
+      </div>
+      {{!-- Trampa para bots: Keila rechaza el alta si llega con valor --}}
+      <input name="h[url]" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      {{!-- Misma versión del widget que usa Keila (friendly-challenge 0.9.11, API v1) --}}
+      <div class="frc-captcha" data-sitekey="FCMKCK81N07RGFH3" data-lang="{{#match @site.locale "en"}}en{{else}}es{{/match}}"></div>
+    </form>
+
+    <p class="cn-cta-nota">{{t "Sent to your email. Unsubscribe anytime."}}</p>
+  </div>
+</aside>
+
