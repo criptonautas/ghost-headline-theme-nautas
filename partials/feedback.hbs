@@ -1,9 +1,11 @@
-{{!-- The feedback form, opened from the .cn-feedback-open buttons in default.hbs:
-    the head from 768px, the open menu below (assets/css/feedback.css).
+{{!-- The feedback form, opened from the .cn-feedback-open buttons: the tab on the right
+    edge from 992px (below), the head's envelope from 768px to 991px and the open menu
+    below that (default.hbs, assets/css/feedback.css).
     assets/js/feedback.js posts it to the n8n webhook in the "Feedback webhook" setting, which hands
     it to Chatwoot, with the image the reader picked, if any. --}}
 {{#if @custom.feedback_webhook}}
 <div class="cn-feedback" data-webhook="{{@custom.feedback_webhook}}">
+    <button class="cn-feedback-open cn-feedback-tab" type="button" aria-haspopup="dialog">{{t "feedback"}}{{> "icons/phosphor/megaphone"}}</button>
     <dialog class="cn-feedback-dialog" aria-labelledby="cn-feedback-title">
     <form class="cn-feedback-panel" id="cn-feedback-panel"
         data-sending="{{t "Sending…"}}" data-thanks="{{t "Thanks, we got it."}}" data-error="{{t "Could not send it. Try again in a moment."}}">
