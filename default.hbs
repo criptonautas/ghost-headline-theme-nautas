@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{@site.locale}}" {{#if @custom.discourse_url}} data-discourse="{{@custom.discourse_url}}" {{/if}}{{#if
     @custom.community_hidden_categories}} data-community-hidden="{{@custom.community_hidden_categories}}" {{/if}}{{#if
-    @custom.newsletter_form}} data-newsletter-form="{{@custom.newsletter_form}}" data-newsletter-error="{{t " Could not
-    sign up. Try again in a moment."}}" data-newsletter-placeholder="{{t " yourbest@email.com"}}"{{/if}}>
+    @custom.newsletter_form}} data-newsletter-form="{{@custom.newsletter_form}}"
+    data-newsletter-error="{{t "Could not sign up. Try again in a moment."}}"
+    data-newsletter-wait="{{t "Wait for the check to finish and try again."}}"
+    data-newsletter-placeholder="{{t "yourbest@email.com"}}"
+    data-newsletter-captcha="FCMKCK81N07RGFH3"
+    data-newsletter-lang="{{#match @site.locale "en"}}en{{else}}es{{/match}}"
+    data-newsletter-widget="{{asset "js/vendor/friendly-challenge.min.js"}}"{{/if}}>
 
 <head>
     <meta charset="utf-8">

@@ -71,6 +71,10 @@
         if ((src.origin !== location.origin && src.origin !== CDN) || src.pathname !== WIDGET) {
             return;
         }
+        // Newsletter cards may have loaded it already (signup-form.js).
+        if (document.querySelector('script[src="' + src.href + '"]')) {
+            return;
+        }
         var widget = document.createElement('script');
         widget.src = src.href;
         widget.async = true;

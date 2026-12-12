@@ -1205,6 +1205,12 @@ html[data-theme="dark"] .gh-content .cn-proceso ul li.is-no {
     content: " →";
 }
 
+/* Friendly Captcha widget that signup-form.js adds under the field */
+.kg-signup-card .frc-captcha {
+    margin: 0.8rem auto 0;
+    border-radius: 0.8rem;
+}
+
 /* Dark: the accent is the pale lavender, and the white text Ghost sets on it
    read at under 2:1. The kit's dark button violet takes its place under that
    white text, and the button's label goes the shape violet on its white. */
