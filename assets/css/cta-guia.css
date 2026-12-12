@@ -35,11 +35,13 @@
 
 .cn-cta-cuerpo { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
 
+/* Rótulo y nota a la derecha */
 .cn-cta-cabecera {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 0.6rem;
+    text-align: right;
 }
 
 /* Visible solo para lectores de pantalla */
