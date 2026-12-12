@@ -3,13 +3,18 @@
 
 .gh-content > .cn-cta[hidden] { display: none; }
 
+/* Más ancho que los párrafos, como las imágenes .kg-width-wide */
+.gh-content > .cn-cta { grid-column: wide; }
+
 /* Tarjeta como las del tema (.cn-audio-card, .cn-term-card): filete de tinta,
    bordes redondeados y la sombra dura del kit. Claro y oscuro salen de los
    mismos tokens, así que no hay reglas aparte para el modo oscuro. */
 .cn-cta {
     display: grid;
-    grid-template-columns: 112px 1fr;
-    gap: 2.4rem;
+    /* Tapa a un tamaño en que su título se lee: reemplaza al título en texto */
+    grid-template-columns: 210px 1fr;
+    align-items: start;
+    gap: 2.8rem;
     margin: 4rem 0;
     padding: 2.4rem;
     border: 2px solid var(--color-base);
@@ -32,9 +37,19 @@
 
 .cn-cta-cabecera {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+/* Visible solo para lectores de pantalla */
+.gh-content .cn-cta-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .gh-content .cn-cta-titulo {
@@ -130,11 +145,10 @@
     .cn-cta-boton { transition: none; }
 }
 
-/* Móvil: tapa chica arriba, rótulo sobre el título, botón debajo del email */
+/* Móvil: tapa arriba, botón debajo del email */
 @media (max-width: 600px) {
     .gh-content > .cn-cta { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
-    .cn-cta-tapa { width: 96px; }
-    .cn-cta-cabecera { flex-direction: column-reverse; align-items: flex-start; gap: 0.8rem; }
+    .cn-cta-tapa { width: 170px; }
     .cn-cta-fila { flex-direction: column; }
     .cn-cta-email { flex: none; }
 }
