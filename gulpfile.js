@@ -165,23 +165,17 @@ function js(done) {
 
 function zipper(done) {
     const filename = require('./package.json').name + '.zip';
+    // Tracked files only: git-ignored or locally excluded files (server/,
+    // docs/superpowers, stray zips) never reach the package Ghost serves.
+    // Dotfiles stay out too, as the '**' glob this replaced left them out.
+    const skip = /^(node_modules|dist|docs)\/|\.(map|patch|zip)$|^(pnpm-debug\.log|pnpm-lock\.yaml|pnpm-workspace\.yaml|AGENTS\.md|CLAUDE\.md)$/;
+    const files = require('child_process')
+        .execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'})
+        .split('\0')
+        .filter(file => file && !skip.test(file) && !file.split('/').some(part => part.startsWith('.')));
 
     pump([
-        src([
-            '**',
-            '!node_modules', '!node_modules/**',
-            '!dist', '!dist/**',
-            '!.git', '!.git/**',
-            '!.github', '!.github/**',
-            '!*.map',
-            '!*.patch',
-            '!pnpm-debug.log',
-            '!pnpm-lock.yaml',
-            '!pnpm-workspace.yaml',
-            '!headline.zip',
-            '!AGENTS.md',
-            '!CLAUDE.md',
-        ], {encoding: false}),
+        src(files, {encoding: false, base: '.'}),
         zip(filename),
         dest('dist/')
     ], handleError(done));

@@ -48,6 +48,10 @@ window.NautasForumHTML = (function () {
         return box;
     };
 
+    // Where the forum serves emoji from: its own origin and its CDN. An
+    // emoji from anywhere else would let a member track blog readers.
+    var EMOJI_CDN = 'https://cdn-comunidad.criptonautas.co';
+
     var clean = function (from, to, origin, emojiClass) {
         Array.prototype.forEach.call(from.childNodes, function (node) {
             if (node.nodeType === 3) {
@@ -68,11 +72,15 @@ window.NautasForumHTML = (function () {
             var out = null;
             if (node.tagName === 'IMG') {
                 // Emoji only: uploads and avatars would need their own layout.
-                if (node.classList.contains('emoji') && url(node.getAttribute('src'))) {
+                var emoji = node.classList.contains('emoji') ? url(node.getAttribute('src')) : '';
+                var host = emoji && new URL(emoji).origin;
+                var forum = url(origin);
+                if (emoji && ((forum && host === new URL(forum).origin) || host === EMOJI_CDN)) {
                     out = document.createElement('img');
                     out.className = emojiClass;
-                    out.src = url(node.getAttribute('src'));
+                    out.src = emoji;
                     out.alt = node.getAttribute('alt') || '';
+                    out.referrerPolicy = 'no-referrer';
                     to.appendChild(out);
                 }
                 return;

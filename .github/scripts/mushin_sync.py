@@ -10,9 +10,9 @@ mushin collection only), optional TYPESENSE_MUSHIN_COLLECTION.
 """
 import hashlib
 import html
+import html.parser
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -31,11 +31,23 @@ MAX_BODY_BYTES = 900_000
 # Cloudflare answers urllib's default User-Agent with 403.
 UA = "nautas-hister-sync"
 # The page's own preview image; Hister keeps the HTML but no image field.
-OG_IMAGE = re.compile(
-    r'<meta\s[^>]*?(?:property|name)=["\']og:image["\'][^>]*?content=["\']([^"\']+)'
-    r'|<meta\s[^>]*?content=["\']([^"\']+)["\'][^>]*?(?:property|name)=["\']og:image["\']',
-    re.I,
-)
+# Only the head is parsed, at most this much of it: third-party HTML has no cap.
+MAX_HEAD = 65_536
+
+
+class OgImage(html.parser.HTMLParser):
+    """First <meta property|name="og:image" content="...">, in linear time."""
+
+    def __init__(self):
+        super().__init__()
+        self.src = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta" or self.src:
+            return
+        a = {k.lower(): v or "" for k, v in attrs}
+        if (a.get("property") or a.get("name") or "").lower() == "og:image":
+            self.src = a.get("content", "")
 
 
 def request(method, url, body=None, typesense=False):
@@ -78,10 +90,14 @@ def hister_docs():
 
 
 def og_image(d):
-    m = OG_IMAGE.search(d.get("html") or "")
-    if not m:
+    page = (d.get("html") or "")[:MAX_HEAD]
+    end = page.lower().find("</head>")
+    parser = OgImage()
+    parser.feed(page[:end] if end >= 0 else page)
+    # convert_charrefs already unescaped the attribute.
+    src = parser.src.strip()
+    if not src:
         return ""
-    src = html.unescape(m.group(1) or m.group(2)).strip()
     # Relative paths resolve against the page; only http(s) is ever shown.
     src = urllib.parse.urljoin(d["url"], src)
     return src if src.startswith(("https://", "http://")) else ""
