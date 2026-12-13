@@ -53,7 +53,12 @@
             var topics = (data.topic_list && data.topic_list.topics || []).filter(function (topic) {
                 return topic.monero_campaign && topic.monero_campaign.status === 'active';
             }).map(function (topic) {
-                return {id: topic.id, slug: topic.slug, title: topic.title, goal: topic.monero_campaign.goal, raised: topic.monero_campaign.raised};
+                // The translation is in fancy_title (HTML entities); title stays the original.
+                var title = topic.title;
+                if (topic.fancy_title_localized && topic.fancy_title) {
+                    title = new DOMParser().parseFromString(topic.fancy_title, 'text/html').body.textContent;
+                }
+                return {id: topic.id, slug: topic.slug, title: title, goal: topic.monero_campaign.goal, raised: topic.monero_campaign.raised};
             });
             store(CACHE, JSON.stringify({tag: tag, at: Date.now(), topics: topics}));
             return topics;
