@@ -554,6 +554,8 @@
         dialog.querySelector('.gh-community-dialog-out').href = entry.url;
         body.replaceChildren();
         body.setAttribute('aria-busy', 'true');
+        // Back where the reader was on close (community.css locks the page meanwhile).
+        dialog.dataset.scrollY = String(window.scrollY);
         dialog.showModal();
 
         // A later card may have been opened meanwhile.
@@ -591,6 +593,9 @@
     if (dialog) {
         dialog.querySelector('.gh-community-dialog-close').addEventListener('click', function () {
             dialog.close();
+        });
+        dialog.addEventListener('close', function () {
+            window.scrollTo({top: Number(dialog.dataset.scrollY) || 0, behavior: 'instant'});
         });
         // A click on the backdrop lands on the <dialog> itself.
         dialog.addEventListener('click', function (event) {

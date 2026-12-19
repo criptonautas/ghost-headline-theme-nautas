@@ -407,10 +407,12 @@ body {
     left: 0;
     z-index: 85;
     padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
-    border-width: 2px 0 0;
-    border-radius: 1rem 1rem 0 0;
+    /* The chat tab's edge (chat.css), not the card's ink frame: one bar family. */
+    border: 1px solid var(--cn-ui-line);
+    border-width: 1px 0 0;
+    border-radius: 1.2rem 1.2rem 0 0;
     background: var(--color-bg);
-    box-shadow: none;
+    box-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.08);
 }
 
 /* Tablets: one row as tall as the chat's tab, from the left edge to it
@@ -424,7 +426,7 @@ body {
         gap: 0.8rem;
         height: 4rem;
         padding: 0 0.8rem;
-        border-width: 2px 2px 0;
+        border-width: 1px 1px 0;
     }
 
     .cn-audio.is-open .cn-audio-top {

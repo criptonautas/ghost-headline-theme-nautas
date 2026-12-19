@@ -878,6 +878,15 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
     }
 }
 
+/* Open, the page under it stays put: its scroll does not chain to the page. */
+html:has(.gh-community-dialog[open]) {
+    overflow: hidden;
+}
+
+.gh-community-dialog-body {
+    overscroll-behavior: contain;
+}
+
 .gh-community-dialog::backdrop {
     background: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
