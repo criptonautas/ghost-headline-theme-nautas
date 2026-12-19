@@ -677,6 +677,15 @@
     box-shadow: 6px 6px 0 var(--color-base);
 }
 
+/* Phones: 4:3, a third taller than the video's 16:9 and closer to the
+   community cards beside it; the picture is cropped at the sides, the
+   player above the row stays 16:9. */
+@media screen and (max-width: 767px) {
+    .gh-channel-videos-thumb {
+        aspect-ratio: 4 / 3;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .gh-channel-videos-thumb {
         transition: none;

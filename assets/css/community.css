@@ -882,14 +882,23 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
     background: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
 
+/* The kuno and search modals' head: a bar with a line under it. */
 .gh-community-dialog-head {
-    padding: 2rem 2rem 0;
+    padding: 1.4rem 2rem;
+    border-bottom: 1px solid var(--color-border, var(--color-light-gray));
 }
 
 .gh-community-dialog-title {
     margin: 0;
-    font-size: 2rem;
-    line-height: 1.25;
+    font-size: 1.8rem;
+    line-height: 1.3;
+}
+
+/* Phones, full screen: clear of the notch. */
+@media screen and (max-width: 767px) {
+    .gh-community-dialog-head {
+        padding-top: max(1.4rem, env(safe-area-inset-top));
+    }
 }
 
 .gh-community-dialog-meta {

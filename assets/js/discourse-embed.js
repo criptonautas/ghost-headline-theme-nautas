@@ -51,15 +51,23 @@
                 container.classList.add('is-ready');
             }, 15000);
         };
-        // From 70% of the page on, so the forum app is up by the time the
-        // reader reaches the comments. Short posts, and links to #comments,
-        // start at once.
+        // Once the page itself has loaded, when the browser is idle: the forum
+        // app takes seconds to boot, so it is ready before the reader gets
+        // there. Scrolling near the comments, or a link to #comments, first.
         var check = function () {
             var root = document.documentElement;
             if (window.scrollY + window.innerHeight >= root.scrollHeight * 0.7 || location.hash === '#comments') {
                 start();
             }
         };
+        var idle = function () {
+            (window.requestIdleCallback || setTimeout)(start, {timeout: 3000});
+        };
+        if (document.readyState === 'complete') {
+            idle();
+        } else {
+            window.addEventListener('load', idle);
+        }
         window.addEventListener('scroll', check, {passive: true});
         window.addEventListener('hashchange', check);
         check();
