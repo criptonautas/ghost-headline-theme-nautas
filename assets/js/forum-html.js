@@ -126,6 +126,13 @@ window.NautasForumHTML = (function () {
         callout: callout,
         render: function (html, origin, emojiClass) {
             var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+            // Topics imported from the blog can end in an indented "</div></div>",
+            // which the forum cooks as a code block: tags alone, nothing to read.
+            doc.querySelectorAll('pre').forEach(function (pre) {
+                if (/^(\s*<\/?div[^>]*>)+\s*$/.test(pre.textContent)) {
+                    pre.remove();
+                }
+            });
             return clean(doc.body, document.createElement('div'), origin, emojiClass);
         }
     };
