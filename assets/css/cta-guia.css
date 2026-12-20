@@ -6,34 +6,53 @@
 /* Más ancho que los párrafos, como las imágenes .kg-width-wide */
 .gh-content > .cn-cta { grid-column: wide; }
 
-/* Tarjeta como las del tema (.cn-audio-card, .cn-term-card): filete de tinta,
-   bordes redondeados y la sombra dura del kit. Claro y oscuro salen de los
-   mismos tokens, así que no hay reglas aparte para el modo oscuro. */
+/* Tarjeta de CTA: tinte violeta sobre el fondo, filete y sombra dura más
+   marcados que las otras tarjetas, para que se despegue del artículo. En
+   oscuro el filete y la sombra pasan al violeta claro: con tinta clara sobre
+   fondo oscuro la tarjeta se perdía. */
 .cn-cta {
+    --cta-line: var(--color-base);
+    --cta-bg: color-mix(in srgb, var(--cn-violeta-fill) 9%, var(--color-bg));
     display: grid;
-    /* Tapa a un tamaño en que su título se lee: reemplaza al título en texto */
-    grid-template-columns: 210px 1fr;
-    align-items: start;
-    gap: 2.8rem;
-    margin: 4rem 0;
-    padding: 2.4rem;
-    border: 2px solid var(--color-base);
+    /* La tapa ocupa todo el costado izquierdo: reemplaza al título en texto */
+    grid-template-columns: minmax(220px, 38%) 1fr;
+    margin: 4.8rem 0;
+    overflow: hidden;
+    border: 2px solid var(--cta-line);
     border-radius: 1rem;
-    background: var(--cn-ui-soft);
-    box-shadow: var(--cn-shadow);
+    background: var(--cta-bg);
+    box-shadow: 6px 8px 0 var(--cta-line);
     color: var(--color-base);
 }
 
-.cn-cta-tapa {
-    width: 100%;
-    height: auto;
-    margin: 0;
-    border: 2px solid var(--color-base);
-    border-radius: 0.6rem;
-    box-shadow: var(--cn-shadow-sm);
+html[data-theme="dark"] .cn-cta {
+    --cta-line: var(--cn-violeta-fill);
+    --cta-bg: color-mix(in srgb, var(--cn-violeta-fill) 14%, var(--color-bg));
 }
 
-.cn-cta-cuerpo { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+/* De borde a borde y a la altura de la tarjeta; si sobra, recorta abajo y
+   el título de la tapa queda a la vista. */
+.gh-content .cn-cta-tapa {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: top center;
+    border: 0;
+    border-right: 2px solid var(--cta-line);
+    border-radius: 0;
+}
+
+.cn-cta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4rem;
+    min-width: 0;
+    padding: 3.6rem 3.2rem;
+}
 
 /* Rótulo y nota a la derecha */
 .cn-cta-cabecera {
@@ -68,26 +87,31 @@
 .cn-cta-rotulo {
     flex-shrink: 0;
     padding: 0.2em 0.7em;
-    border: 2px solid var(--color-base);
+    border: 2px solid var(--cta-line);
     border-radius: 999px;
     font-family: var(--font-sans);
     font-size: 0.68em;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
+/* La bajada es lo primero que se lee en español (la tapa hace de título):
+   tipografía de títulos, cortes de línea parejos. */
 .gh-content .cn-cta-bajada {
     margin: 0;
-    font-family: var(--font-serif);
-    font-size: 1em;
-    line-height: 1.55;
+    font-family: var(--gh-font-heading);
+    font-size: 1.12em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-wrap: balance;
 }
 
 .cn-cta-form { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.4rem 0 0; }
 
-.cn-cta-label { font-family: var(--font-sans); font-size: 0.82em; font-weight: 700; }
+.cn-cta-label { font-family: var(--font-sans); font-size: 0.82em; font-weight: 600; }
 
 .cn-cta-fila { display: flex; gap: 1rem; }
 
@@ -95,7 +119,7 @@
 .cn-cta-boton {
     height: 2.75em;
     margin: 0;
-    border: 2px solid var(--color-base);
+    border: 2px solid var(--cta-line);
     border-radius: 0.8rem;
     font-family: var(--font-sans);
     /* 16px al menos: con menos, el iPhone hace zoom al enfocar el campo */
@@ -116,7 +140,7 @@
     background: var(--cn-violeta-fill);
     box-shadow: var(--cn-shadow-sm);
     color: var(--cn-on-violeta);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -147,10 +171,23 @@
     .cn-cta-boton { transition: none; }
 }
 
-/* Móvil: tapa arriba, botón debajo del email */
-@media (max-width: 600px) {
-    .gh-content > .cn-cta { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
-    .cn-cta-tapa { width: 170px; }
+/* Tablet: la tapa un poco más angosta, el cuerpo respira igual */
+@media (max-width: 900px) {
+    .gh-content > .cn-cta { grid-template-columns: minmax(200px, 40%) 1fr; }
+    .cn-cta-cuerpo { padding: 3.2rem 2.4rem; }
     .cn-cta-fila { flex-direction: column; }
     .cn-cta-email { flex: none; }
+}
+
+/* Móvil: la tapa arriba como franja (se ve su título), botón bajo el email */
+@media (max-width: 600px) {
+    .gh-content > .cn-cta { grid-template-columns: 1fr; }
+    .gh-content .cn-cta-tapa {
+        height: auto;
+        max-height: 260px;
+        aspect-ratio: 480 / 679;
+        border-right: 0;
+        border-bottom: 2px solid var(--cta-line);
+    }
+    .cn-cta-cuerpo { padding: 2.8rem 2rem 3.2rem; }
 }
