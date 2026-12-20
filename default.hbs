@@ -20,13 +20,6 @@
     <!-- prettier-ignore-end -->
     {{#if @custom.discourse_url}}
     <link rel="preconnect" href="{{@custom.discourse_url}}">
-    {{#is "post"}}{{#match @custom.forum_on_posts "!=" "Off"}}{{#match @custom.forum_on_posts "!=" "Reactions"}}
-    {{! Comments: embed.js is injected at 70% scroll (assets/js/discourse-embed.js);
-    fetch it early at idle priority so that moment costs nothing. A preload
-    would warn as unused. Same URL, so the injected
-    <script> reuses it. }}
-        <link rel="prefetch" href="{{@custom.discourse_url}}/javascripts/embed.js" as="script">
-            {{/match}}{{/match}}{{/ is}}
             {{/if}}
             {{!-- This site's own integrations, all in one file: see the partial. --}}
             {{> "site-integrations" place="head"}}

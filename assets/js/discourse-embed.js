@@ -18,20 +18,8 @@
 
     // Loader. Only post templates render the container.
     if (DISCOURSE_ORIGIN && container && container.dataset.embedUrl) {
-        window.DiscourseEmbed = {
-            discourseUrl: DISCOURSE_ORIGIN + '/',
-            // Both languages share the Spanish article's topic; slugs may differ, so hreflang names it.
-            discourseEmbedUrl: (document.querySelector('link[rel="alternate"][hreflang="es"]') || {}).href || container.dataset.embedUrl.replace('//en.criptonautas.co/', '//criptonautas.co/'),
-            fullApp: true,
-            // Starting height only - replaced by the first height report, so
-            // the whole thread shows without an inner scrollbar.
-            embedHeight: '600px',
-            // embed.js makes fullApp iframes loading="lazy", so the app only
-            // began booting once the comments were nearly on screen. We pick
-            // the moment instead (below).
-            lazyLoad: false,
-            discourseReferrerPolicy: 'no-referrer-when-downgrade'
-        };
+        // Both languages share the Spanish article's topic; slugs may differ, so hreflang names it.
+        var embedUrl = (document.querySelector('link[rel="alternate"][hreflang="es"]') || {}).href || container.dataset.embedUrl.replace('//en.criptonautas.co/', '//criptonautas.co/');
 
         var started = false;
         var start = function () {
@@ -40,16 +28,47 @@
             }
             started = true;
             window.removeEventListener('scroll', check);
-            // Same URL as the <link rel="prefetch"> in default.hbs, so this
-            // comes from the cache.
-            var script = document.createElement('script');
-            script.async = true;
-            script.src = window.DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
-            document.head.appendChild(script);
-            // Shown anyway if the forum never reports its height.
-            setTimeout(function () {
-                container.classList.add('is-ready');
-            }, 15000);
+            // Not embed.js: its /embed/comments?full_app redirects to the topic
+            // and drops ?tl=, so the English site got the Spanish thread. The
+            // topic is found the way reactions.js finds it, then opened in the
+            // page's language.
+            fetch(DISCOURSE_ORIGIN + '/embed/comments?embed_url=' + encodeURIComponent(embedUrl), {
+                credentials: 'omit'
+            }).then(function (response) {
+                if (!response.ok) {
+                    throw new Error(response.status);
+                }
+                return response.text();
+            }).then(function (html) {
+                // Parsed, never inserted: scripts in a DOMParser document never run.
+                var link = new DOMParser().parseFromString(html, 'text/html').querySelector('a.button[href^="' + DISCOURSE_ORIGIN + '/t/"]');
+                var href = link && link.getAttribute('href');
+                // The full /t/slug/id: a bare /t/id redirects and drops embed_mode.
+                if (!href || !/^[^?#]+\/t\/[^/?#]+\/\d+$/.test(href)) {
+                    throw new Error('no topic yet');
+                }
+                var frame = document.createElement('iframe');
+                frame.src = href + '?embed_mode=true&tl=' + (document.documentElement.lang || 'es').slice(0, 2);
+                frame.id = 'discourse-embed-frame';
+                frame.width = '100%';
+                frame.frameBorder = '0';
+                frame.scrolling = 'no';
+                // Starting height only - replaced by the first height report, so
+                // the whole thread shows without an inner scrollbar.
+                frame.style.height = '600px';
+                frame.referrerPolicy = 'no-referrer-when-downgrade';
+                container.appendChild(frame);
+                // Shown anyway if the forum never reports its height.
+                setTimeout(function () {
+                    container.classList.add('is-ready');
+                }, 15000);
+            }).catch(function () {
+                // No topic for this post: no empty "Member discussion".
+                var section = document.getElementById('comments');
+                if (section) {
+                    section.hidden = true;
+                }
+            });
         };
         // Once the page itself has loaded, when the browser is idle: the forum
         // app takes seconds to boot, so it is ready before the reader gets
@@ -86,7 +105,7 @@
         );
     }
 
-    // Match by window rather than by an id embed.js may change.
+    // Match by window, so any iframe in the container will do.
     function frameFor(source) {
         var frames = container ? container.getElementsByTagName('iframe') : [];
         for (var i = 0; i < frames.length; i++) {
@@ -118,9 +137,6 @@
                 if (height > 100) {
                     container.classList.add('is-ready');
                 }
-                // embed.js sets scrolling="yes" for fullApp. Tall enough now, and a
-                // frame that can scroll holds on to the wheel over it.
-                frame.scrolling = 'no';
             }
         }
     });
