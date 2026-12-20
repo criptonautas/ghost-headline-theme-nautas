@@ -165,52 +165,11 @@
     padding: 0;
 }
 
-/* Loading: three quiet dots after the grid while a batch is on its way.
-   The row is always laid out - it is also the point assets/js watches to
-   load the next batch automatically - and only its dots fade in. */
+/* The row after the grid: the point assets/js watches to load the next
+   batch automatically. Batches show placeholder cards, not a sign here. */
 
 .gh-videos-loading {
-    display: flex;
-    justify-content: center;
-    gap: 0.6rem;
-    height: 2.4rem;
-    padding-top: 1.6rem;
-}
-
-.gh-videos-loading span {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background-color: var(--color-secondary-text);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.gh-videos-loading.is-active span {
-    opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .gh-videos-loading.is-active span {
-        animation: gh-videos-dot 1s ease-in-out infinite;
-    }
-
-    .gh-videos-loading.is-active span:nth-child(2) {
-        animation-delay: 0.15s;
-    }
-
-    .gh-videos-loading.is-active span:nth-child(3) {
-        animation-delay: 0.3s;
-    }
-}
-
-@keyframes gh-videos-dot {
-    0%, 100% {
-        opacity: 0.25;
-    }
-    50% {
-        opacity: 0.9;
-    }
+    height: 1.6rem;
 }
 
 /* Footer: load more, then the link to PeerTube */
@@ -534,35 +493,29 @@
 }
 
 
-/* First load (peertube-videos.js): placeholder cards, a 16:9 frame and two
+/* Loading (peertube-videos.js, channel-videos.js): placeholder cards, a 16:9 frame and two
    lines, in the grid's own columns. */
-.gh-video.is-placeholder::before,
-.gh-video.is-placeholder::after {
+.gh-video-placeholder::before,
+.gh-video-placeholder::after {
     content: "";
     display: block;
     border-radius: 0.6rem;
     background-color: color-mix(in srgb, var(--color-base) 7%, transparent);
 }
 
-.gh-video.is-placeholder::before {
+.gh-video-placeholder::before {
     aspect-ratio: 16 / 9;
 }
 
-.gh-video.is-placeholder::after {
+.gh-video-placeholder::after {
     width: 80%;
     height: 3.2rem;
     margin-top: 1.2rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .gh-video.is-placeholder {
-        animation: gh-videos-wait 1.2s ease-in-out infinite alternate;
-    }
-}
-
-@keyframes gh-videos-wait {
-    to {
-        opacity: 0.5;
+    .gh-video-placeholder {
+        animation: gh-skeleton 1.4s ease-in-out infinite alternate;
     }
 }
 

@@ -144,12 +144,29 @@
         return item;
     };
 
+    // The cards replace the placeholders with the site's entrance, one after another.
     var render = function (videos) {
-        videos.forEach(function (video) {
-            list.appendChild(card(video));
+        list.textContent = '';
+        videos.forEach(function (video, i) {
+            var item = card(video);
+            item.classList.add('gh-in');
+            item.style.setProperty('--gh-in-delay', i * 40 + 'ms');
+            list.appendChild(item);
         });
         section.hidden = false;
     };
+
+    // /blog draws from every category, so there are videos: the block holds
+    // its place with three placeholder cards (videos.css) from the start. A
+    // tag may have none, so its block stays hidden until they come.
+    if (!slug) {
+        for (var p = 0; p < 3; p++) {
+            var placeholder = el('li', 'gh-channel-videos-item gh-video-placeholder');
+            placeholder.setAttribute('aria-hidden', 'true');
+            list.appendChild(placeholder);
+        }
+        section.hidden = false;
+    }
 
     // No category (/blog): from all. No random sort in the API: six drawn
     // from the newest 100 (its maximum page), as /videos does.
@@ -179,6 +196,10 @@
         videos = videos.slice(0, SHOWN);
         if (videos.length) {
             render(videos);
+        } else {
+            section.hidden = true;
         }
-    }, function () {});
+    }, function () {
+        section.hidden = true;
+    });
 })();

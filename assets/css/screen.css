@@ -3231,8 +3231,24 @@ body:not(.home-template) .gh-listing .gh-card {
   animation: gh-in 0.25s ease;
 }
 
+/* Anything a script adds (a batch of posts or videos, a row of cards): the
+   same entrance, each one --gh-in-delay after the one before. */
+.gh-in {
+  animation: gh-in 0.25s ease both;
+  animation-delay: var(--gh-in-delay, 0s);
+}
+
+/* The one pulse of every skeleton: grey shapes breathing until the real
+   thing lands (feed, videos, community). */
+@keyframes gh-skeleton {
+  to {
+    opacity: 0.5;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gh-feed.is-switched > .gh-card {
+  .gh-feed.is-switched > .gh-card,
+  .gh-in {
     animation: none;
   }
 
@@ -6413,7 +6429,7 @@ html.js .gh-feed-skeleton {
 
 html.js .gh-feed-skeleton.is-waiting {
   visibility: visible;
-  animation: gh-feed-skeleton 1.4s ease-in-out infinite alternate;
+  animation: gh-skeleton 1.4s ease-in-out infinite alternate;
 }
 
 .gh-feed-skeleton-card + .gh-feed-skeleton-card {
@@ -6446,12 +6462,6 @@ html.js .gh-feed-skeleton.is-waiting {
 
   .gh-feed-skeleton-card + .gh-feed-skeleton-card {
     display: block;
-  }
-}
-
-@keyframes gh-feed-skeleton {
-  to {
-    opacity: 0.5;
   }
 }
 

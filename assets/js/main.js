@@ -34,6 +34,24 @@
     new MutationObserver(check).observe(document.querySelector('.gh-feed'), {childList: true});
 })();
 
+/* Posts the infinite scroll adds come in with the site's entrance (gh-in,
+   screen.css), one after another. */
+(function () {
+    var feed = document.querySelector('.gh-feed');
+    if (!feed || !('MutationObserver' in window)) return;
+    new MutationObserver(function (records) {
+        var i = 0;
+        records.forEach(function (record) {
+            record.addedNodes.forEach(function (node) {
+                if (node.nodeType === 1 && node.classList.contains('gh-card')) {
+                    node.classList.add('gh-in');
+                    node.style.setProperty('--gh-in-delay', Math.min(i++, 8) * 40 + 'ms');
+                }
+            });
+        });
+    }).observe(feed, {childList: true});
+})();
+
 (function () {
     if (!document.body.classList.contains('post-template')) return;
 

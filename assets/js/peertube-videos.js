@@ -544,19 +544,45 @@
         loadButton.hidden = feed.done() || auto;
     };
 
+    // Placeholder cards (videos.css): the first view's, or under the grid
+    // when a batch is slow (as the blog's feed skeleton).
+    var ghosts = function (count) {
+        for (var p = 0; p < count; p++) {
+            var placeholder = el('li', 'gh-video-placeholder');
+            placeholder.setAttribute('aria-hidden', 'true');
+            grid.appendChild(placeholder);
+        }
+    };
+    var clearGhosts = function () {
+        grid.querySelectorAll('.gh-video-placeholder').forEach(function (node) {
+            node.remove();
+        });
+    };
+    // New cards come in with the site's entrance, one after another.
+    var enter = function (item, i) {
+        item.classList.add('gh-in');
+        item.style.setProperty('--gh-in-delay', Math.min(i, 8) * 40 + 'ms');
+        return item;
+    };
+
     var load = function (feed, ticket) {
         busy = true;
         section.setAttribute('aria-busy', 'true');
-        loading.classList.add('is-active');
         loadButton.disabled = true;
+        var slow = shown ? setTimeout(function () {
+            if (ticket === request) {
+                ghosts(4);
+            }
+        }, 600) : null;
 
         var settle = function () {
+            clearTimeout(slow);
             if (ticket === request) {
                 busy = false;
                 section.removeAttribute('aria-busy');
-                loading.classList.remove('is-active');
                 loadButton.disabled = false;
                 grid.style.minHeight = '';
+                clearGhosts();
             }
         };
 
@@ -564,14 +590,12 @@
             if (ticket !== request) {
                 return;
             }
-            if (!shown) {
-                // The placeholders out, the real cards in their place.
-                grid.textContent = '';
-            }
+            // The placeholders out, the real cards in their place.
+            clearGhosts();
             batches++;
             var offset = cards.length;
             batch.forEach(function (video, i) {
-                grid.appendChild(card(video, offset + i));
+                grid.appendChild(enter(card(video, offset + i), i));
             });
             mark();
 
@@ -617,7 +641,7 @@
         stop(false);
         grid.textContent = '';
         feed.shown.forEach(function (video, i) {
-            grid.appendChild(card(video, i));
+            grid.appendChild(enter(card(video, i), i));
         });
         mark();
         batches = Math.ceil(feed.shown.length / PAGE);
@@ -639,11 +663,7 @@
         // before the videos pop in. A failure hides it again.
         if (!shown) {
             section.hidden = false;
-            for (var p = 0; p < 8; p++) {
-                var placeholder = el('li', 'gh-video is-placeholder');
-                placeholder.setAttribute('aria-hidden', 'true');
-                grid.appendChild(placeholder);
-            }
+            ghosts(8);
         }
         return load(feed, ticket);
     };

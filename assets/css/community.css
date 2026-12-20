@@ -1123,13 +1123,7 @@ html:has(.gh-community-dialog[open]) {
 
 @media (prefers-reduced-motion: no-preference) {
     .gh-community[aria-busy="true"] .gh-community-list:empty {
-        animation: gh-community-wait 1.2s ease-in-out infinite alternate;
-    }
-}
-
-@keyframes gh-community-wait {
-    to {
-        opacity: 0.5;
+        animation: gh-skeleton 1.4s ease-in-out infinite alternate;
     }
 }
 
