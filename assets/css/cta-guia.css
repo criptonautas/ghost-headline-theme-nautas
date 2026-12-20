@@ -58,17 +58,16 @@ html[data-theme="dark"] .cn-cta {
     flex-direction: column;
     justify-content: center;
     gap: 1.4rem;
+    position: relative;
     min-width: 0;
-    padding: 3.6rem 3.2rem;
+    padding: 4.4rem 3.2rem 3.6rem;
 }
 
-/* Rótulo y nota a la derecha */
+/* Rótulo en la esquina superior derecha del cuerpo */
 .cn-cta-cabecera {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.6rem;
-    text-align: right;
+    position: absolute;
+    top: 1.4rem;
+    right: 1.4rem;
 }
 
 /* Visible solo para lectores de pantalla */
@@ -105,16 +104,13 @@ html[data-theme="dark"] .cn-cta {
     white-space: nowrap;
 }
 
-/* La bajada es lo primero que se lee en español (la tapa hace de título):
-   tipografía de títulos, cortes de línea parejos. */
+/* La bajada acompaña: texto corrido, sin competir con la tapa ni el botón */
 .gh-content .cn-cta-bajada {
     margin: 0;
-    font-family: var(--gh-font-heading);
-    font-size: 1.12em;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    text-wrap: balance;
+    font-size: 0.95em;
+    line-height: 1.5;
+    opacity: 0.85;
+    text-wrap: pretty;
 }
 
 .cn-cta-form { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.4rem 0 0; }
@@ -179,6 +175,23 @@ html[data-theme="dark"] .cn-cta {
     clip-path: inset(50%);
 }
 
+.gh-content .cn-cta-nota {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.75em;
+    opacity: 0.75;
+}
+
+.gh-content .cn-cta-error {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    font-weight: 600;
+    padding-left: 0.8rem;
+    border-left: 4px solid var(--cn-rojo-oxido);
+}
+
+.gh-content .cn-cta-error[hidden],
 .gh-content .cn-cta-envio[hidden],
 .gh-content .cn-cta-gracias[hidden],
 .cn-cta-form[hidden] { display: none; }
@@ -204,7 +217,7 @@ html[data-theme="dark"] .cn-cta {
 /* Tablet: la tapa un poco más angosta, el cuerpo respira igual */
 @media (max-width: 900px) {
     .gh-content > .cn-cta { grid-template-columns: minmax(200px, 40%) 1fr; }
-    .cn-cta-cuerpo { padding: 3.2rem 2.4rem; }
+    .cn-cta-cuerpo { padding: 4.4rem 2.4rem 3.2rem; }
     .cn-cta-fila { flex-direction: column; }
     .cn-cta-email { flex: none; }
 }
@@ -220,5 +233,6 @@ html[data-theme="dark"] .cn-cta {
         border-bottom: 2px solid var(--cta-line);
     }
     .gh-content .cn-cta-tapa-img { margin-top: -22%; transform: none; }
-    .cn-cta-cuerpo { padding: 2.8rem 2rem 3.2rem; }
+    .cn-cta-cuerpo { padding: 4rem 2rem 3.2rem; }
+    .cn-cta-cabecera { top: 1.2rem; right: 1.2rem; }
 }

@@ -20,12 +20,13 @@
     <p class="cn-cta-bajada">{{t "How money works in crypto and how to keep it safe. Bitcoin, Tether and Monero."}}</p>
 
     {{!-- Keila: POST público, sin CSRF en formularios embebidos. --}}
-    <form class="cn-cta-form" method="post" target="cn-cta-envio" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_BzLMaLXv{{else}}https://mails.criptonautas.co/forms/nfrm_weLJnLY5{{/match}}">
+    <form class="cn-cta-form" method="post" target="cn-cta-envio" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_X4V8agWa{{else}}https://mails.criptonautas.co/forms/nfrm_Mvg6DrZD{{/match}}">
       <label class="cn-cta-label" for="cn-cta-email">{{t "Your email"}}</label>
       <div class="cn-cta-fila">
         <input class="cn-cta-email" id="cn-cta-email" type="email" name="contact[email]" autocomplete="email" required>
         <button class="cn-cta-boton" type="submit">{{t "Get the PDF"}}</button>
       </div>
+      <p class="cn-cta-nota">{{t "Unsubscribe anytime."}}</p>
       {{!-- n8n (cta-guia-onboarding) solo toma contactos con origen cta-guia; lang elige la plantilla del email.
            Keila guarda estos campos solo si el formulario los declara como datos. --}}
       <input type="hidden" name="contact[data][origen]" value="cta-guia">
@@ -39,9 +40,12 @@
     </form>
 
     {{!-- El alta va a este iframe: la página no se mueve y el lector sigue donde estaba.
-         cta-guia.js cambia el formulario por este aviso cuando Keila responde. --}}
+         Keila redirige a assets/cta-guia-ok.html solo si el alta salió (success_url de los
+         formularios nfrm_Mvg6DrZD y nfrm_X4V8agWa); si no, el iframe queda en Keila.
+         cta-guia.js lee a dónde llegó y muestra el aviso o el error. --}}
     <iframe class="cn-cta-envio" name="cn-cta-envio" title="{{t "Guide signup"}}" hidden></iframe>
     <p class="cn-cta-gracias" role="status" tabindex="-1" hidden>{{t "Done: the guide is on its way to your email."}}</p>
+    <p class="cn-cta-error" role="alert" hidden>{{t "The signup didn't go through. Try again in a moment."}}</p>
   </div>
 </aside>
 

@@ -13,6 +13,8 @@
     var SKIP = 2;
     var WIDGET = '/assets/js/vendor/friendly-challenge.min.js';
     var CDN = 'https://cdn-blog.criptonautas.co';
+    var OK = '/assets/cta-guia-ok.html';
+    var SEND_TIMEOUT = 20000;
 
     var cta = document.querySelector('.cn-cta[hidden]');
 
@@ -68,37 +70,69 @@
 
         // The captcha stays hidden while it solves on its own; it shows only
         // when the form is sent before a solution (still solving or failed).
+        // The form posts into a hidden iframe, so the reader stays on the
+        // article. Keila redirects there to OK (the forms' success_url, same
+        // origin) only when the signup worked; on any error it stays on Keila,
+        // whose page this one cannot read.
         var form = cta.querySelector('.cn-cta-form');
-        if (form) {
-            form.addEventListener('submit', function (event) {
-                var solution = form.querySelector('input[name="frc-captcha-solution"]');
-                if (!solution || !solution.value || solution.value.charAt(0) === '.') {
-                    event.preventDefault();
-                    cta.classList.add('cn-cta-verificar');
+        var frame = cta.querySelector('.cn-cta-envio');
+        var thanks = cta.querySelector('.cn-cta-gracias');
+        var failure = cta.querySelector('.cn-cta-error');
+        if (form && frame && thanks && failure) {
+            var button = form.querySelector('.cn-cta-boton');
+            var timer = null;
+
+            var finish = function (ok) {
+                clearTimeout(timer);
+                timer = null;
+                if (ok) {
+                    form.hidden = true;
+                    failure.hidden = true;
+                    thanks.hidden = false;
+                    thanks.focus();
                     return;
                 }
-                sent = true;
-                var button = form.querySelector('.cn-cta-boton');
+                failure.hidden = false;
+                if (button) {
+                    button.disabled = false;
+                }
+                // Keila already spent the captcha solution: solve a new one.
+                var captcha = form.querySelector('.frc-captcha');
+                if (captcha && captcha.friendlyChallengeWidget) {
+                    captcha.friendlyChallengeWidget.reset();
+                }
+            };
+
+            form.addEventListener('submit', function (event) {
+                var solution = form.querySelector('input[name="frc-captcha-solution"]');
+                if (timer || !solution || !solution.value || solution.value.charAt(0) === '.') {
+                    event.preventDefault();
+                    if (!timer) {
+                        cta.classList.add('cn-cta-verificar');
+                    }
+                    return;
+                }
+                failure.hidden = true;
                 if (button) {
                     button.disabled = true;
                 }
+                timer = setTimeout(function () {
+                    finish(false);
+                }, SEND_TIMEOUT);
             });
 
-            // The form posts into a hidden iframe, so the reader stays on the
-            // article; Keila's answer there swaps the form for the notice.
-            var sent = false;
-            var frame = cta.querySelector('.cn-cta-envio');
-            var thanks = cta.querySelector('.cn-cta-gracias');
-            if (frame && thanks) {
-                frame.addEventListener('load', function () {
-                    if (!sent) {
-                        return;
-                    }
-                    form.hidden = true;
-                    thanks.hidden = false;
-                    thanks.focus();
-                });
-            }
+            frame.addEventListener('load', function () {
+                if (!timer) {
+                    return;
+                }
+                var path = '';
+                try {
+                    path = frame.contentWindow.location.pathname;
+                } catch (error) {
+                    // Cross-origin: Keila answered with its own page, an error.
+                }
+                finish(path === OK);
+            });
         }
 
         // A post's HTML card could fake the aside: load only the theme's own copy.
