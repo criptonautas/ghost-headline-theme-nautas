@@ -21,9 +21,9 @@
 
     {{!-- Keila: POST público, sin CSRF en formularios embebidos. --}}
     <form class="cn-cta-form" method="post" target="cn-cta-envio" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_X4V8agWa{{else}}https://mails.criptonautas.co/forms/nfrm_Mvg6DrZD{{/match}}">
-      <label class="cn-cta-label" for="cn-cta-email">{{t "Your email"}}</label>
+      <label class="cn-cta-label cn-cta-oculto" for="cn-cta-email">{{t "Your email"}}</label>
       <div class="cn-cta-fila">
-        <input class="cn-cta-email" id="cn-cta-email" type="email" name="contact[email]" autocomplete="email" required>
+        <input class="cn-cta-email" id="cn-cta-email" type="email" name="contact[email]" autocomplete="email" placeholder="{{t "you@email.com"}}" required>
         <button class="cn-cta-boton" type="submit">{{t "Get the PDF"}}</button>
       </div>
       <p class="cn-cta-nota">{{t "Unsubscribe anytime."}}</p>
