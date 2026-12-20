@@ -176,13 +176,6 @@ html[data-theme="dark"] .cn-cta {
     clip-path: inset(50%);
 }
 
-.gh-content .cn-cta-nota {
-    margin: 0.2rem 0 0;
-    font-family: var(--font-sans);
-    font-size: 0.75em;
-    opacity: 0.75;
-}
-
 .gh-content .cn-cta-error {
     margin: 0.4rem 0 0;
     font-family: var(--font-sans);
@@ -232,10 +225,11 @@ html[data-theme="dark"] .cn-cta {
         border-bottom: 2px solid var(--cta-line);
     }
     .gh-content .cn-cta-tapa-img { margin-top: -22%; transform: none; }
-    .cn-cta-cuerpo { padding: 4rem 2rem 3.2rem; }
-    /* Sin ancho para los dos en fila: vuelven a ser dos piezas */
-    .cn-cta-fila { flex-direction: column; gap: 1rem; }
+    /* Ritmo en móvil: rótulo, 18px, bajada, 20px, email, 8px, botón */
+    .cn-cta-cuerpo { gap: 1.6rem; padding: 5.6rem 2rem 3.2rem; }
+    /* Sin ancho para los dos en fila: dos piezas juntas, el botón pegado al campo */
+    .cn-cta-fila { flex-direction: column; gap: 0.8rem; }
     .cn-cta-fila .cn-cta-email { flex: none; border-right: 2px solid var(--cta-line); border-radius: 0.8rem; }
     .cn-cta-fila .cn-cta-boton { border-radius: 0.8rem; }
-    .cn-cta-cabecera { top: 1.2rem; right: 1.2rem; }
+    .cn-cta-cabecera { top: 1.6rem; right: 1.6rem; }
 }
