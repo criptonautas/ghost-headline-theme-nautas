@@ -3,7 +3,10 @@
     lo mueve a un punto al azar del artículo y carga el widget del captcha. --}}
 
 <aside class="cn-cta" aria-labelledby="cn-cta-titulo" data-widget="{{asset "js/vendor/friendly-challenge.min.js"}}" hidden>
-  <img class="cn-cta-tapa" src="{{asset "images/tapa-guia.webp"}}" alt="{{t "Cover of the guide Crypto peer to peer (with no intermediaries)"}}" width="480" height="679" loading="lazy">
+  {{!-- El marco recorta la franja violeta de arriba y de abajo de la tapa y la acerca al centro --}}
+  <div class="cn-cta-tapa">
+  <img class="cn-cta-tapa-img" src="{{asset "images/tapa-guia.webp"}}" alt="{{t "Cover of the guide Crypto peer to peer (with no intermediaries)"}}" width="480" height="679" loading="lazy">
+  </div>
 
   <div class="cn-cta-cuerpo">
     {{!-- La tapa ya dice «Cripto sin intermediarios»: en español el título queda solo para lectores de pantalla.
@@ -12,13 +15,12 @@
 
     <div class="cn-cta-cabecera">
       <span class="cn-cta-rotulo">{{t "PDF - 6 pages"}}</span>
-      <p class="cn-cta-nota">{{t "Sent to your email. Unsubscribe anytime."}}</p>
     </div>
 
     <p class="cn-cta-bajada">{{t "How money works in crypto and how to keep it safe. Bitcoin, Tether and Monero."}}</p>
 
     {{!-- Keila: POST público, sin CSRF en formularios embebidos. --}}
-    <form class="cn-cta-form" method="post" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_BzLMaLXv{{else}}https://mails.criptonautas.co/forms/nfrm_weLJnLY5{{/match}}">
+    <form class="cn-cta-form" method="post" target="cn-cta-envio" action="{{#match @site.locale "en"}}https://mails.criptonautas.co/forms/nfrm_BzLMaLXv{{else}}https://mails.criptonautas.co/forms/nfrm_weLJnLY5{{/match}}">
       <label class="cn-cta-label" for="cn-cta-email">{{t "Your email"}}</label>
       <div class="cn-cta-fila">
         <input class="cn-cta-email" id="cn-cta-email" type="email" name="contact[email]" autocomplete="email" required>
@@ -31,9 +33,15 @@
       {{!-- Trampa para bots: Keila rechaza el alta si llega con valor --}}
       <input name="h[url]" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       {{!-- Misma versión del widget que usa Keila (friendly-challenge 0.9.11, API v1).
-           data-start="auto": resuelve el puzzle mientras se lee, no al tocar el formulario. --}}
+           data-start="auto": resuelve el puzzle mientras se lee, no al tocar el formulario.
+           Queda oculto: cta-guia.js lo muestra solo si al enviar todavía no resolvió o falló. --}}
       <div class="frc-captcha" data-start="auto" data-sitekey="FCMKCK81N07RGFH3" data-lang="{{#match @site.locale "en"}}en{{else}}es{{/match}}"></div>
     </form>
+
+    {{!-- El alta va a este iframe: la página no se mueve y el lector sigue donde estaba.
+         cta-guia.js cambia el formulario por este aviso cuando Keila responde. --}}
+    <iframe class="cn-cta-envio" name="cn-cta-envio" title="{{t "Guide signup"}}" hidden></iframe>
+    <p class="cn-cta-gracias" role="status" tabindex="-1" hidden>{{t "Done: the guide is on its way to your email."}}</p>
   </div>
 </aside>
 

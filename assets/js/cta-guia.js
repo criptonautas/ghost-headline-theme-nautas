@@ -66,6 +66,41 @@
         place();
         cta.hidden = false;
 
+        // The captcha stays hidden while it solves on its own; it shows only
+        // when the form is sent before a solution (still solving or failed).
+        var form = cta.querySelector('.cn-cta-form');
+        if (form) {
+            form.addEventListener('submit', function (event) {
+                var solution = form.querySelector('input[name="frc-captcha-solution"]');
+                if (!solution || !solution.value || solution.value.charAt(0) === '.') {
+                    event.preventDefault();
+                    cta.classList.add('cn-cta-verificar');
+                    return;
+                }
+                sent = true;
+                var button = form.querySelector('.cn-cta-boton');
+                if (button) {
+                    button.disabled = true;
+                }
+            });
+
+            // The form posts into a hidden iframe, so the reader stays on the
+            // article; Keila's answer there swaps the form for the notice.
+            var sent = false;
+            var frame = cta.querySelector('.cn-cta-envio');
+            var thanks = cta.querySelector('.cn-cta-gracias');
+            if (frame && thanks) {
+                frame.addEventListener('load', function () {
+                    if (!sent) {
+                        return;
+                    }
+                    form.hidden = true;
+                    thanks.hidden = false;
+                    thanks.focus();
+                });
+            }
+        }
+
         // A post's HTML card could fake the aside: load only the theme's own copy.
         var src = new URL(cta.getAttribute('data-widget') || '', location.href);
         if ((src.origin !== location.origin && src.origin !== CDN) || src.pathname !== WIDGET) {

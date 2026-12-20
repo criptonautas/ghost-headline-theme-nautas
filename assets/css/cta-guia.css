@@ -30,19 +30,27 @@ html[data-theme="dark"] .cn-cta {
     --cta-bg: color-mix(in srgb, var(--cn-violeta-fill) 14%, var(--color-bg));
 }
 
-/* De borde a borde y a la altura de la tarjeta; si sobra, recorta abajo y
-   el título de la tapa queda a la vista. */
-.gh-content .cn-cta-tapa {
-    display: block;
-    align-self: stretch;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: cover;
-    object-position: top center;
-    border: 0;
+/* La tapa llena el costado izquierdo sobre su mismo papel. El recorte saca
+   las franjas violetas de arriba y de abajo, que cortaban la tarjeta, y la
+   escala la acerca al centro: queda el título con su índice. */
+.cn-cta-tapa {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
     border-right: 2px solid var(--cta-line);
+    background: var(--cn-paper);
+}
+
+.gh-content .cn-cta-tapa-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
     border-radius: 0;
+    box-shadow: none;
+    clip-path: inset(10% 0 10.5% 0);
+    transform: scale(1.12);
 }
 
 .cn-cta-cuerpo {
@@ -160,12 +168,34 @@ html[data-theme="dark"] .cn-cta {
 
 .cn-cta .frc-captcha { margin-top: 0.6rem; border-radius: 0.8rem; }
 
-.gh-content .cn-cta-nota {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: 0.82em;
-    color: var(--cn-ui-muted);
+/* El captcha resuelve oculto; se ve solo si se envía antes de que termine
+   o si falla (cta-guia.js agrega .cn-cta-verificar). Sigue en el DOM para
+   que el widget corra y deje su solución en el formulario. */
+.cn-cta:not(.cn-cta-verificar) .frc-captcha {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
+
+.gh-content .cn-cta-envio[hidden],
+.gh-content .cn-cta-gracias[hidden],
+.cn-cta-form[hidden] { display: none; }
+
+.gh-content .cn-cta-gracias {
+    margin: 0.4rem 0 0;
+    padding: 1.2rem 1.4rem;
+    border: 2px solid var(--cta-line);
+    border-radius: 0.8rem;
+    background: var(--color-bg);
+    font-family: var(--gh-font-heading);
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.gh-content .cn-cta-gracias:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .cn-cta-boton { transition: none; }
@@ -182,12 +212,13 @@ html[data-theme="dark"] .cn-cta {
 /* Móvil: la tapa arriba como franja (se ve su título), botón bajo el email */
 @media (max-width: 600px) {
     .gh-content > .cn-cta { grid-template-columns: 1fr; }
-    .gh-content .cn-cta-tapa {
-        height: auto;
-        max-height: 260px;
-        aspect-ratio: 480 / 679;
+    /* Franja arriba con el título de la tapa */
+    .cn-cta-tapa {
+        height: 240px;
+        align-items: flex-start;
         border-right: 0;
         border-bottom: 2px solid var(--cta-line);
     }
+    .gh-content .cn-cta-tapa-img { margin-top: -22%; transform: none; }
     .cn-cta-cuerpo { padding: 2.8rem 2rem 3.2rem; }
 }
