@@ -4,7 +4,7 @@
  * for visitors who are not Ghost members. Here it stays hidden for anyone
  * signed in to the forum (/session/current.json answers 404 to everyone
  * else, as in community-sidebar.js); otherwise it moves after a random
- * paragraph of the article, shows, and loads the Friendly Captcha widget.
+ * paragraph in the first third of the article, shows, and loads the Friendly Captcha widget.
  */
 (function () {
     var ORIGIN = (document.documentElement.getAttribute('data-discourse') || '').replace(/\/+$/, '');
@@ -47,13 +47,14 @@
 
     // Direct <p> children of the article only, so never inside a list, table or quote.
     var place = function () {
-        var spots = [];
-        var count = 0;
+        var paragraphs = [];
         for (var node = cta.parentNode.firstElementChild; node && node !== cta; node = node.nextElementSibling) {
-            if (node.tagName === 'P' && ++count >= SKIP) {
-                spots.push(node);
+            if (node.tagName === 'P') {
+                paragraphs.push(node);
             }
         }
+        // Within the first third: in a long post a later spot is past where most readers stop.
+        var spots = paragraphs.slice(SKIP - 1, Math.max(SKIP, Math.ceil(paragraphs.length / 3)));
         if (spots.length) {
             var after = spots[Math.floor(Math.random() * spots.length)];
             after.parentNode.insertBefore(cta, after.nextSibling);
