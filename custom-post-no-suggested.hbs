@@ -46,6 +46,7 @@
                 </aside>
                 <section class="gh-content gh-canvas">
                     {{content}}
+                    {{#unless @member}}{{#has tag="#cta-guia"}}{{> "cta-guia"}}{{/has}}{{/unless}}
                     {{> "reactions"}}
                 </section>
             </div>
@@ -55,6 +56,7 @@
             {{else}}
             <section class="gh-content gh-canvas">
                 {{content}}
+                {{#unless @member}}{{#has tag="#cta-guia"}}{{> "cta-guia"}}{{/has}}{{/unless}}
             </section>
             {{/is}}
     </article>

@@ -42,6 +42,7 @@
                 </aside>
                 <section class="gh-content gh-canvas">
                     {{content}}
+                    {{#unless @member}}{{#has tag="#cta-guia"}}{{> "cta-guia"}}{{/has}}{{/unless}}
                     {{!-- Inside the article column, so previous / next line up with the text. --}}
                     {{#foreach tags visibility="internal" limit="1"}}{{> "collection" place="bottom" tag=slug label=slug}}{{/foreach}}
                 </section>

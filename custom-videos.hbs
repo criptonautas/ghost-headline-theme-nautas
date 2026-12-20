@@ -16,6 +16,7 @@
         {{#if html}}
         <section class="gh-content gh-canvas">
             {{content}}
+            {{#unless @member}}{{#has tag="#cta-guia"}}{{> "cta-guia"}}{{/has}}{{/unless}}
         </section>
         {{/if}}
     </article>
