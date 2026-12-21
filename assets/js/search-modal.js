@@ -621,7 +621,8 @@
                             item.append(head, body);
                             list.appendChild(item);
                         });
-                        if (data.posts_count - 1 > posts.length) {
+                        // The stream lists every post's id; posts, only the ones sent.
+                        if (data.post_stream.stream && data.post_stream.stream.length > data.post_stream.posts.length) {
                             var rest = document.createElement('a');
                             rest.className = 'ns__replies-rest';
                             rest.href = inLang(FORUM + '/t/' + topic);
