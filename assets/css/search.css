@@ -782,14 +782,18 @@ html.ns-open {
     background-color: var(--ns-border);
 }
 
-/* The replies: a chevron closing the replies row, then the posts along a
-   thread line (search-modal.js). */
+/* The replies: the replies row opens them, a chevron first, then the posts
+   along a thread line (search-modal.js). */
+.ns__reader-people.has-replies {
+    cursor: pointer;
+}
+
 .ns__replies-toggle {
     display: grid;
     place-items: center;
     width: 2.4rem;
     height: 2.4rem;
-    margin-left: 0.4rem;
+    margin-right: auto;
     padding: 0;
     border: 0;
     background: none;
@@ -804,7 +808,8 @@ html.ns-open {
     transition: transform 0.15s ease;
 }
 
-.ns__replies-toggle:is(:hover, :focus-visible) {
+.ns__replies-toggle:is(:hover, :focus-visible),
+.ns__reader-people.has-replies:hover .ns__replies-toggle {
     color: var(--ghost-accent-color);
 }
 

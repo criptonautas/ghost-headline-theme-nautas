@@ -6742,15 +6742,15 @@ a.is-external .gh-ext::after {
 }
 
 @media screen and (min-width: 992px) {
-  /* A quarter rem more air than the theme's 1.63rem, above and below: the logo
+  /* A little more air than the theme's 1.63rem, above and below: the logo
      sat against the top, and the page against the logo. */
   #gh-head .gh-head-inner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 3.2rem;
     align-items: center;
-    padding-top: 1.88rem;
-    padding-bottom: 1.88rem;
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
   }
 
   /* Up to 1439px the logo at the bar's height, before the search: the

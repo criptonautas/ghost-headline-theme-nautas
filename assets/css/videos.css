@@ -529,13 +529,28 @@
     grid-column: 1 / -1;
     margin: 0;
     padding: 2.4rem;
+    /* The community block's border (community.css); the row runs out to the
+       right edge, clipped by the corners. */
+    border: 1px solid var(--color-border, var(--color-light-gray));
     border-radius: 1.2rem;
     background-color: var(--cn-ui-sunken);
+    overflow: hidden;
+}
+
+.gh-feed > .gh-channel-videos .gh-channel-videos-list {
+    margin-right: -2.4rem;
+    padding-right: 2.4rem;
+    scroll-padding-inline-end: 2.4rem;
 }
 
 @media screen and (max-width: 767px) {
     .gh-feed > .gh-channel-videos {
         padding: 2rem 1.6rem;
+    }
+
+    .gh-feed > .gh-channel-videos .gh-channel-videos-list {
+        margin-right: -1.6rem;
+        padding-right: 1.6rem;
     }
 }
 

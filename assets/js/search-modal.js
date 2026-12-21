@@ -587,7 +587,7 @@
     };
 
     /* The replies the topic's JSON already brings (its first 20 posts): no
-     * request of their own. A chevron at the end of the replies row opens
+     * request of their own. The replies row, with a chevron first, opens
      * them below, along a thread line; past those, the forum has the rest. */
     var replies = function (box, topicData, topic, shownId, alive) {
         topicData
@@ -607,7 +607,7 @@
                 var list = document.createElement('ol');
                 list.className = 'ns__replies';
                 list.hidden = true;
-                toggle.addEventListener('click', function () {
+                var flip = function () {
                     if (!list.childNodes.length) {
                         posts.forEach(function (post, i) {
                             var item = document.createElement('li');
@@ -639,11 +639,18 @@
                     }
                     list.hidden = !list.hidden;
                     toggle.setAttribute('aria-expanded', String(!list.hidden));
+                };
+                toggle.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    flip();
                 });
                 // people() fills the row first: same promise, registered before.
                 var row = box.querySelector('.ns__reader-people');
+                // The chevron first; the whole row opens them too (the button is for keyboards).
                 if (row) {
-                    row.appendChild(toggle);
+                    row.insertBefore(toggle, row.firstChild);
+                    row.classList.add('has-replies');
+                    row.addEventListener('click', flip);
                     row.hidden = false;
                     row.after(list);
                 } else {

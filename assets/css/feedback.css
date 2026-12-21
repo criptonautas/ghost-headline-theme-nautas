@@ -112,7 +112,8 @@
 }
 
 .cn-feedback-dialog {
-    width: min(36rem, calc(100vw - 3.2rem));
+    /* A message that wants detail: room for it from tablets up. */
+    width: min(48rem, calc(100vw - 3.2rem));
     max-height: calc(100dvh - 3.2rem);
     padding: 0;
     border: 0;
