@@ -24,7 +24,8 @@
     };
     if (head) {
         new MutationObserver(function () {
-            if (!body.classList.contains('is-head-open') && empty()) {
+            // Checked first: remove() rewrites the attribute even when the class is absent, which would call this again forever.
+            if (body.classList.contains('is-head-feedback') && !body.classList.contains('is-head-open') && empty()) {
                 body.classList.remove('is-head-feedback');
             }
         }).observe(body, {attributes: true, attributeFilter: ['class']});
