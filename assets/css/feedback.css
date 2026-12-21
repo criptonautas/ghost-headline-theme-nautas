@@ -122,28 +122,6 @@
     overflow: hidden;
 }
 
-/* Phones: the whole screen, from the menu's envelope. */
-@media (max-width: 767px) {
-    .cn-feedback-dialog {
-        width: 100%;
-        max-width: none;
-        height: 100dvh;
-        max-height: none;
-        margin: 0;
-        border-radius: 0;
-    }
-
-    .cn-feedback-panel {
-        height: 100%;
-        max-height: none;
-        align-content: start;
-        padding: calc(2rem + env(safe-area-inset-top)) 2rem calc(2rem + env(safe-area-inset-bottom));
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-    }
-}
-
 .cn-feedback-dialog::backdrop {
     background: rgba(0, 0, 0, 0.45);
 }
@@ -384,5 +362,28 @@
     #gh-head .gh-head-search-field {
         flex-shrink: 1;
         width: 12rem;
+    }
+}
+
+/* Phones: the whole screen, from the menu's envelope. Last, over the
+   dialog and panel rules above. */
+@media (max-width: 767px) {
+    .cn-feedback-dialog {
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .cn-feedback-panel {
+        height: 100%;
+        max-height: none;
+        align-content: start;
+        padding: calc(2rem + env(safe-area-inset-top)) 2rem calc(2rem + env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
     }
 }
