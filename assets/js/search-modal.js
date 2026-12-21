@@ -585,6 +585,63 @@
         return img;
     };
 
+    /* The replies the topic's JSON already brings (its first 20 posts): no
+     * request of their own. Under a toggle, as cards to the right; past
+     * those, the forum has the rest. */
+    var replies = function (box, topicData, topic, shownId, alive) {
+        topicData
+            .then(function (data) {
+                var posts = ((data && data.post_stream && data.post_stream.posts) || []).filter(function (post) {
+                    return post.post_number > 1 && post.post_type === 1 && !post.hidden && post.cooked && String(post.id) !== shownId;
+                });
+                if (!alive() || !posts.length || !window.NautasForumHTML) {
+                    return;
+                }
+                var toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'ns__replies-toggle';
+                toggle.textContent = t('see replies') + ' (' + posts.length + ')';
+                toggle.setAttribute('aria-expanded', 'false');
+                var list = document.createElement('ol');
+                list.className = 'ns__replies';
+                list.hidden = true;
+                toggle.addEventListener('click', function () {
+                    if (!list.childNodes.length) {
+                        posts.forEach(function (post, i) {
+                            var item = document.createElement('li');
+                            item.className = 'ns__reply gh-in';
+                            item.style.setProperty('--gh-in-delay', Math.min(i, 8) * 40 + 'ms');
+                            var head = meta(['@' + post.username, date(post.created_at)]);
+                            var face = avatar(post);
+                            if (face) {
+                                head.insertBefore(face, head.firstChild);
+                            }
+                            var body = window.NautasForumHTML.render(post.cooked, FORUM, 'ns__emoji');
+                            body.className = 'ns__reader-text is-rich';
+                            item.append(head, body);
+                            list.appendChild(item);
+                        });
+                        if (data.posts_count - 1 > posts.length) {
+                            var rest = document.createElement('a');
+                            rest.className = 'ns__replies-rest';
+                            rest.href = inLang(FORUM + '/t/' + topic);
+                            rest.target = '_blank';
+                            rest.rel = 'noopener';
+                            rest.textContent = t('view in the community');
+                            var last = document.createElement('li');
+                            last.className = 'ns__replies-rest-item';
+                            last.appendChild(rest);
+                            list.appendChild(last);
+                        }
+                    }
+                    list.hidden = !list.hidden;
+                    toggle.setAttribute('aria-expanded', String(!list.hidden));
+                });
+                box.append(toggle, list);
+            })
+            .catch(function () {});
+    };
+
     var topicAuthor = function (data) {
         return data && data.details && data.details.created_by && data.details.created_by.username;
     };
@@ -683,11 +740,12 @@
             if (topic) {
                 about(box, topicData, alive);
             }
-            if (topic && hit.reply_count > 0) {
-                people(box, topicData, hit, alive);
-            }
             // A translation's id is the post's plus its language ("359844-en").
             var postId = String(hit.id).split('-')[0];
+            if (topic && hit.reply_count > 0) {
+                people(box, topicData, hit, alive);
+                replies(box, topicData, topic, postId, alive);
+            }
             if (/^\d+$/.test(postId) && window.NautasForumHTML) {
                 text.classList.add('is-loading');
                 text.appendChild(skeleton('ns__skels', 5));

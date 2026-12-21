@@ -782,6 +782,65 @@ html.ns-open {
     background-color: var(--ns-border);
 }
 
+/* The replies: a toggle on the right, then cards stepped in from the left
+   along a thread line (search-modal.js). */
+.ns__replies-toggle {
+    align-self: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ns-muted);
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.ns__replies-toggle:is(:hover, :focus-visible),
+.ns__replies-toggle[aria-expanded="true"] {
+    color: var(--ghost-accent-color);
+}
+
+.ns__replies {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 0 1.6rem;
+    padding: 0 0 0 1.2rem;
+    border-left: 2px solid var(--ns-border);
+    list-style: none;
+}
+
+.ns__replies[hidden] {
+    display: none;
+}
+
+.ns__reply {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--ns-border);
+    border-radius: 0.8rem;
+}
+
+.ns__reply > .ns__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.ns__reply .ns__reader-avatar {
+    margin: 0;
+}
+
+.ns__reply > .ns__reader-text {
+    font-size: 1.5rem;
+}
+
+.ns__replies-rest-item {
+    justify-self: end;
+    font-size: 1.3rem;
+}
+
 .ns__reader-more {
     margin-left: 0.6rem;
     font-size: 1.3rem;
