@@ -42,7 +42,8 @@
             }).then(function (html) {
                 // Parsed, never inserted: scripts in a DOMParser document never run.
                 var link = new DOMParser().parseFromString(html, 'text/html').querySelector('a.button[href^="' + DISCOURSE_ORIGIN + '/t/"]');
-                var href = link && link.getAttribute('href');
+                // "Continue discussion" points at the last post (/t/slug/id/5): the topic's own URL.
+                var href = link && link.getAttribute('href').replace(/^([^?#]+\/t\/[^/?#]+\/\d+)\/\d+$/, '$1');
                 // The full /t/slug/id: a bare /t/id redirects and drops embed_mode.
                 if (!href || !/^[^?#]+\/t\/[^/?#]+\/\d+$/.test(href)) {
                     throw new Error('no topic yet');
