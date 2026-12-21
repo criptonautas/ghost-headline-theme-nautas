@@ -1,6 +1,7 @@
 {{!-- The feedback form, opened from the .cn-feedback-open buttons: the tab on the right
     edge from 992px (below), the head's envelope from 768px to 991px and the open menu
-    below that (default.hbs, assets/css/feedback.css).
+    below that (default.hbs, assets/css/feedback.css). On phones the form takes the open
+    menu's place instead of a dialog over it, with a way back to the menu.
     assets/js/feedback.js posts it to the n8n webhook in the "Feedback webhook" setting, which hands
     it to Chatwoot, with the image the reader picked, if any. --}}
 {{#if @custom.feedback_webhook}}
@@ -10,6 +11,7 @@
     <form class="cn-feedback-panel" id="cn-feedback-panel"
         data-sending="{{t "Sending…"}}" data-thanks="{{t "Thanks, we got it."}}" data-error="{{t "Could not send it. Try again in a moment."}}">
         <div class="cn-feedback-head">
+            <button class="cn-feedback-back" type="button">{{t "← back"}}</button>
             <p class="cn-feedback-title" id="cn-feedback-title">{{t "Give us your feedback"}}</p>
             <button class="cn-feedback-close" type="button" aria-label="{{t "Close"}}">{{> "icons/phosphor/x"}}</button>
         </div>

@@ -12,10 +12,42 @@
     var status = form.querySelector('.cn-feedback-status');
     var fields = form.elements;
 
-    // Focus goes back to the button that opened it: the dialog does that itself.
+    /* Phones: the open menu's envelope puts the form in the menu's own
+     * space - one screen, the menu's cross always there - with a way back.
+     * Closing and reopening the menu brings the form back while it holds
+     * something; empty, the menu. */
+    var head = document.getElementById('gh-head');
+    var body = document.body;
+    var sheet = null;
+    var empty = function () {
+        return !fields.message.value.trim() && !fields.email.value.trim() && !(fields.shot.files && fields.shot.files.length);
+    };
+    if (head) {
+        new MutationObserver(function () {
+            if (!body.classList.contains('is-head-open') && empty()) {
+                body.classList.remove('is-head-feedback');
+            }
+        }).observe(body, {attributes: true, attributeFilter: ['class']});
+    }
+    root.querySelector('.cn-feedback-back').addEventListener('click', function () {
+        body.classList.remove('is-head-feedback');
+    });
+
+    // Elsewhere focus goes back to the button that opened it: the dialog does that itself.
     document.querySelectorAll('.cn-feedback-open').forEach(function (button) {
         button.addEventListener('click', function () {
-            dialog.showModal();
+            if (head && button.closest('.gh-head-more')) {
+                if (!sheet) {
+                    sheet = document.createElement('div');
+                    sheet.className = 'cn-feedback-sheet';
+                    head.appendChild(sheet);
+                }
+                sheet.appendChild(form);
+                body.classList.add('is-head-feedback');
+            } else {
+                dialog.appendChild(form);
+                dialog.showModal();
+            }
             fields.message.focus();
         });
     });

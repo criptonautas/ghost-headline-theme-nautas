@@ -365,25 +365,65 @@
     }
 }
 
-/* Phones: the whole screen, from the menu's envelope. Last, over the
-   dialog and panel rules above. */
+/* Phones: the form in the open menu's space, under its top row (search,
+   theme, the cross), with a way back to the menu (feedback.js). */
+.cn-feedback-sheet,
+.cn-feedback-back {
+    display: none;
+}
+
 @media (max-width: 767px) {
-    .cn-feedback-dialog {
-        width: 100%;
-        max-width: none;
-        height: 100dvh;
-        max-height: none;
-        margin: 0;
-        border-radius: 0;
+    .is-head-open.is-head-feedback #gh-head .cn-feedback-sheet {
+        display: block;
+        position: absolute;
+        inset: 6.4rem 0 0;
+        z-index: 2;
+        overflow-y: auto;
+        background-color: var(--color-bg);
+        animation: gh-in 0.25s ease;
     }
 
-    .cn-feedback-panel {
-        height: 100%;
+    .cn-feedback-sheet .cn-feedback-panel {
         max-height: none;
-        align-content: start;
-        padding: calc(2rem + env(safe-area-inset-top)) 2rem calc(2rem + env(safe-area-inset-bottom));
+        overflow: visible;
+        padding: 0.8rem 2rem calc(2rem + env(safe-area-inset-bottom));
         border: 0;
         border-radius: 0;
+        background: none;
         box-shadow: none;
+    }
+
+    .cn-feedback-sheet .cn-feedback-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.6rem;
+    }
+
+    .cn-feedback-sheet .cn-feedback-close {
+        display: none;
+    }
+
+    .cn-feedback-sheet .cn-feedback-back {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--cn-ui-text);
+        font: inherit;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: color 0.15s ease;
+    }
+
+    .cn-feedback-sheet .cn-feedback-back:is(:hover, :focus-visible) {
+        color: var(--ghost-accent-color);
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .is-head-open.is-head-feedback #gh-head .cn-feedback-sheet {
+        animation: none;
     }
 }
