@@ -15,7 +15,7 @@
     --cta-bg: color-mix(in srgb, var(--cn-violeta-fill) 9%, var(--color-bg));
     display: grid;
     /* La tapa ocupa todo el costado izquierdo: reemplaza al título en texto */
-    grid-template-columns: minmax(220px, 38%) 1fr;
+    grid-template-columns: minmax(180px, 32%) 1fr;
     margin: 4.8rem 0;
     overflow: hidden;
     border: 2px solid var(--cta-line);
@@ -208,9 +208,8 @@ html[data-theme="dark"] .cn-cta {
     .cn-cta-boton { transition: none; }
 }
 
-/* Tablet: la tapa un poco más angosta, email y botón siguen en fila */
+/* Tablet: menos aire a los lados, email y botón siguen en fila */
 @media (max-width: 900px) {
-    .gh-content > .cn-cta { grid-template-columns: minmax(200px, 40%) 1fr; }
     .cn-cta-cuerpo { padding: 4.4rem 2.4rem 3.2rem; }
 }
 
