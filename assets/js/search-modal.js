@@ -30,6 +30,7 @@
     var ICON_TOPIC = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>';
     var ICON_OUT = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z" opacity="0.2"/><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg>';
     var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>';
+    var ICON_CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>';
 
     /* Strings from the theme's locales: site-scripts.hbs renders each one,
@@ -586,8 +587,8 @@
     };
 
     /* The replies the topic's JSON already brings (its first 20 posts): no
-     * request of their own. Under a toggle, as cards to the right; past
-     * those, the forum has the rest. */
+     * request of their own. A chevron at the end of the replies row opens
+     * them below, along a thread line; past those, the forum has the rest. */
     var replies = function (box, topicData, topic, shownId, alive) {
         topicData
             .then(function (data) {
@@ -600,7 +601,8 @@
                 var toggle = document.createElement('button');
                 toggle.type = 'button';
                 toggle.className = 'ns__replies-toggle';
-                toggle.textContent = t('see replies') + ' (' + posts.length + ')';
+                toggle.innerHTML = ICON_CHEVRON;
+                toggle.setAttribute('aria-label', t('see replies'));
                 toggle.setAttribute('aria-expanded', 'false');
                 var list = document.createElement('ol');
                 list.className = 'ns__replies';
@@ -638,7 +640,15 @@
                     list.hidden = !list.hidden;
                     toggle.setAttribute('aria-expanded', String(!list.hidden));
                 });
-                box.append(toggle, list);
+                // people() fills the row first: same promise, registered before.
+                var row = box.querySelector('.ns__reader-people');
+                if (row) {
+                    row.appendChild(toggle);
+                    row.hidden = false;
+                    row.after(list);
+                } else {
+                    box.append(toggle, list);
+                }
             })
             .catch(function () {});
     };

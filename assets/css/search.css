@@ -782,30 +782,41 @@ html.ns-open {
     background-color: var(--ns-border);
 }
 
-/* The replies: a toggle on the right, then cards stepped in from the left
-   along a thread line (search-modal.js). */
+/* The replies: a chevron closing the replies row, then the posts along a
+   thread line (search-modal.js). */
 .ns__replies-toggle {
-    align-self: flex-end;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-left: 0.4rem;
     padding: 0;
     border: 0;
     background: none;
     color: var(--ns-muted);
-    font: inherit;
-    font-size: 1.3rem;
     cursor: pointer;
     transition: color 0.15s ease;
 }
 
-.ns__replies-toggle:is(:hover, :focus-visible),
-.ns__replies-toggle[aria-expanded="true"] {
+.ns__replies-toggle svg {
+    width: 1.8rem;
+    height: 1.8rem;
+    transition: transform 0.15s ease;
+}
+
+.ns__replies-toggle:is(:hover, :focus-visible) {
     color: var(--ghost-accent-color);
+}
+
+.ns__replies-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
 }
 
 .ns__replies {
     display: grid;
-    gap: 1rem;
-    margin: 0 0 0 1.6rem;
-    padding: 0 0 0 1.2rem;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0 0 0 1rem;
     border-left: 2px solid var(--ns-border);
     list-style: none;
 }
@@ -817,9 +828,6 @@ html.ns-open {
 .ns__reply {
     display: grid;
     gap: 0.6rem;
-    padding: 1.2rem 1.4rem;
-    border: 1px solid var(--ns-border);
-    border-radius: 0.8rem;
 }
 
 .ns__reply > .ns__meta {
