@@ -481,8 +481,6 @@ a.gh-card-link:hover {
   color: var(--color-white);
 }
 
-/* The card excerpt takes the article text's size (1.7rem, the rule further
-   down), never larger than the text it leads to. */
 .gh-topic-grid .gh-card-excerpt,
 .gh-author-bio .gh-pagehead-description {
   font-family: var(--font-serif);
@@ -886,21 +884,6 @@ body .gh-read-next .gh-topic-grid .gh-card {
 /* The card as on /blog (.gh-card-wrapper): the same room above the text
    and inset from the picture's edge. */
 
-/* Card titles: 3rem in rows of three - between the old 2.11rem and the
-   full var(--h1-size) of the two-per-row listings. Phones, one per row,
-   keep var(--h1-size) like every other card list there. */
-.gh-read-next .gh-topic-grid .gh-card-title {
-  font-size: 3rem;
-  line-height: 1.15;
-}
-
-@media screen and (max-width: 767px) {
-  .gh-read-next .gh-topic-grid .gh-card-title {
-    font-size: var(--h1-size);
-    line-height: 1.11;
-  }
-}
-
 /* A grid: one card across on phones, two on tablets and narrow desktops,
    three from 1280px, where a third still leaves each card room. */
 /* Phones: the space /blog leaves between cards (its 2.4rem gap and the
@@ -1057,7 +1040,6 @@ body .gh-read-next .gh-topic-content {
 .gh-content .kg-toggle-card .kg-toggle-content>ol,
 .gh-content .kg-toggle-card .kg-toggle-content>p,
 .gh-content .kg-toggle-card .kg-toggle-content>ul,
-.gh-topic-grid .gh-card:not(.large) .gh-card-excerpt,
 .gh-content>dl,
 .gh-content>ol,
 .gh-content>ul {
@@ -1082,7 +1064,6 @@ body .gh-read-next .gh-topic-content {
   .gh-content .kg-toggle-card .kg-toggle-content>ol,
   .gh-content .kg-toggle-card .kg-toggle-content>p,
   .gh-content .kg-toggle-card .kg-toggle-content>ul,
-  .gh-topic-grid .gh-card:not(.large) .gh-card-excerpt,
   .gh-content>blockquote:not([class]),
   .gh-content>dl,
   .gh-content>ol,
@@ -1100,7 +1081,6 @@ body .gh-read-next .gh-topic-content {
   .gh-content .kg-toggle-card .kg-toggle-content>ol,
   .gh-content .kg-toggle-card .kg-toggle-content>p,
   .gh-content .kg-toggle-card .kg-toggle-content>ul,
-  .gh-topic-grid .gh-card:not(.large) .gh-card-excerpt,
   .gh-content>blockquote:not([class]),
   .gh-content>dl,
   .gh-content>ol,
@@ -3321,22 +3301,34 @@ body:not(.home-template) .gh-listing .gh-card .gh-card-link:nth-child(even) {
   }
 }
 
-/* Listing titles take the related-posts cards' size from 768px, so they
-   don't grow when the community column drops out below 1200px. */
-@media screen and (min-width: 768px) {
-  body:not(.home-template) .gh-listing .gh-card .gh-card-title {
-    font-size: 3rem;
-    line-height: 1.15;
+/* Article cards, the same in every list (/blog, tags, authors, related):
+   the title well above the excerpt, the excerpt a step under the article's
+   own text. Phones, one card per row, take both a little larger. */
+.gh-topic-grid .gh-card:not(.large) .gh-card-wrapper {
+  padding-top: 1.7rem;
+}
+
+.gh-topic-grid .gh-card:not(.large) .gh-card-title {
+  padding-bottom: 1.2rem;
+  font-size: 2.7rem;
+  line-height: 1.15;
+}
+
+.gh-topic-grid .gh-card:not(.large) .gh-card-excerpt {
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 1024px) {
+  .gh-topic-grid .gh-card:not(.large) .gh-card-excerpt {
+    font-size: 1.7rem;
   }
 }
 
-/* Next to the community sidebar the homepage cards are about half as wide,
-   so their titles drop from var(--h1-size) to the 3rem of the related-posts
-   cards. Without the sidebar they keep the full size. */
-@media screen and (min-width: 1200px) {
-  .gh-with-sidebar:has(> .gh-community:not([hidden])) .gh-topic-grid .gh-card .gh-card-title {
-    font-size: 3rem;
-    line-height: 1.15;
+@media screen and (max-width: 767px) {
+  .gh-topic-grid .gh-card:not(.large) .gh-card-title {
+    font-size: 2.9rem;
   }
 }
 
