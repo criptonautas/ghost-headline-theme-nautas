@@ -30,6 +30,9 @@ fewer boxes, more whitespace.
   see the CSP note for why it is a file).
 - Difficulty from the `#nivel-1/2/3` tags, shown as dots on cards and a band on the feature
   image; level switches on `/blog` filter the list.
+- Featured posts take a whole row in "more articles", tags and authors: text from the meta
+  description, stamp worked out from the channel and
+  level (`#sello-historia` makes it "our story").
 - Glossary: the first mention of a term from the forum's `blog-glosario` tag gets a dotted
   underline and a definition card (`assets/js/glossary.js`).
 - Lightbox on PhotoSwipe 5, only for images with more to see.

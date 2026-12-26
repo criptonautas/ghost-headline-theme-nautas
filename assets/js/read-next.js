@@ -2,13 +2,48 @@
  * this post first, from the search index (search-config.js, loaded after
  * this bundle - hence DOMContentLoaded). Typesense ranks the post's own
  * embedding against the others; cards not on its list keep their order
- * after them. Any failure leaves the newest first. Ships inside main.min.js.
+ * after them. Any failure leaves the newest first. Either way three cards,
+ * then a featured one (a whole row, screen.css), and so on. Ships inside
+ * main.min.js.
  */
 (function () {
     var block = document.querySelector('.gh-read-next[data-similar-to]');
     var list = block && block.querySelector('.gh-topic-content');
 
-    if (!list || !window.fetch) {
+    if (!list) {
+        return;
+    }
+
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.gh-card'));
+
+    /* Three cards, a featured one, in the order given. Whole rows at two and at
+     * three across: the last few cards that would leave one short stay out, and
+     * featured ones past the last three. */
+    var arrange = function (ordered) {
+        var isFeatured = function (card) {
+            return card.classList.contains('featured');
+        };
+        var featured = ordered.filter(isFeatured);
+        var plain = ordered.filter(function (card) {
+            return !isFeatured(card);
+        });
+        if (plain.length > 6) {
+            plain.length -= plain.length % 6;
+        }
+        var rows = [];
+        plain.forEach(function (card, i) {
+            rows.push(card);
+            if (i % 3 === 2 && featured.length) {
+                rows.push(featured.shift());
+            }
+        });
+        // Fewer than three cards: the featured ones still show.
+        list.replaceChildren.apply(list, plain.length < 3 ? rows.concat(featured) : rows);
+    };
+
+    arrange(cards);
+
+    if (!window.fetch) {
         return;
     }
 
@@ -54,14 +89,14 @@
                 var path = link ? new URL(link.href, location.href).pathname : '';
                 return path in rank ? rank[path] : hits.length;
             };
-            Array.prototype.slice.call(list.querySelectorAll('.gh-card')).map(function (card, i) {
+            arrange(cards.map(function (card, i) {
                 return {card: card, at: at(card), i: i};
             }).sort(function (a, b) {
                 // Stable: equal ranks keep their current order.
                 return a.at - b.at || a.i - b.i;
-            }).forEach(function (item) {
-                list.appendChild(item.card);
-            });
+            }).map(function (item) {
+                return item.card;
+            }));
         }).catch(function () {});
     });
 })();

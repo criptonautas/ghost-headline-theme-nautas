@@ -1,3 +1,7 @@
+{{!-- rows=true, in a .gh-rows list (more articles, tags, authors): a featured post
+    takes a whole row (screen.css), with its stamp and its Ghost meta description
+    in place of the excerpt. this.meta_description: the bare name is Ghost's
+    helper, which prints the page's own. --}}
 <article class="gh-card {{post_class}}">
     <a class="gh-card-link" href="{{url}}">
         {{#if feature_image}}
@@ -17,6 +21,7 @@
         {{/if}}
 
         <div class="gh-card-wrapper">
+            {{#if rows}}{{#if featured}}{{> "seal"}}{{/if}}{{/if}}
             {{!-- Without an image, channel and difficulty sit above the title. --}}
             {{^if feature_image}}<div class="gh-card-marks">{{> "channel"}}{{> "level"}}</div>{{/if}}
             <header class="gh-card-header">
@@ -29,7 +34,7 @@
             <div class="gh-card-excerpt">{{excerpt}}</div>
             {{/has}}
             {{else}}
-            <div class="gh-card-excerpt">{{excerpt}}</div>
+            <div class="gh-card-excerpt">{{#if rows}}{{#if featured}}{{#if this.meta_description}}{{this.meta_description}}{{else}}{{excerpt}}{{/if}}{{else}}{{excerpt}}{{/if}}{{else}}{{excerpt}}{{/if}}</div>
             {{/is}}
             {{/if}}
 

@@ -27,9 +27,9 @@
 		{{#get "posts" filter="tag:{{tag.slug}}+tag:hash-nivel-3" limit="1" fields="id"}}{{#if posts}}<button class="gh-level-switch" type="button" role="switch" aria-checked="true" data-level="hash-nivel-3">{{t "level"}} 3</button>{{/if}}{{/get}}
 	</div>
 	<div class="gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
-		<div class="gh-topic-content gh-feed">
+		<div class="gh-topic-content gh-feed gh-rows">
 			{{#foreach posts}}
-			{{> "loop-grid" has_large_post=false}}
+			{{> "loop-grid" has_large_post=false rows=true}}
 			{{!-- The channel's videos after the sixth post, or after the last with fewer. --}}
 			{{^is "paged"}}{{#has number="6"}}{{> "channel-videos" category=../tag.slug}}{{else}}{{#if @last}}{{#has number="1,2,3,4,5"}}{{> "channel-videos" category=../tag.slug}}{{/has}}{{/if}}{{/has}}{{/is}}
 			{{^is "paged"}}{{#if @last}}{{> "community-related" category=../tag.slug strip=true}}{{/if}}{{/is}}

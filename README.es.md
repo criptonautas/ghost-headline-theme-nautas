@@ -30,6 +30,9 @@ más aire.
   (`assets/js/theme.js`; la nota de CSP explica por qué es un archivo).
 - Dificultad desde las etiquetas `#nivel-1/2/3`: puntos en las tarjetas y una banda sobre la
   imagen destacada; en `/blog`, los selectores de nivel filtran la lista.
+- Los artículos destacados ocupan una fila entera en "más artículos", etiquetas y autores: texto de
+  la metadescripción, sello automático según el
+  canal y el nivel (`#sello-historia` lo cambia a «nuestra historia»).
 - Glosario: la primera mención de un término de la etiqueta `blog-glosario` del foro lleva
   un subrayado punteado y una tarjeta con la definición (`assets/js/glossary.js`).
 - Lightbox con PhotoSwipe 5, solo en imágenes que tienen más para ver.

@@ -1,0 +1,4 @@
+{{!-- A featured post's stamp, worked out from its channel and level, so a new
+    one needs nothing. #sello-historia, the one exception, can't be. Needs the
+    post's tags (include="tags"). --}}
+<span class="gh-seal">{{#has tag="#sello-historia"}}{{t "our story"}}{{else has tag="comunidad"}}{{t "how we work"}}{{else has tag="filonauta, sociedad, taboo"}}{{t "up for debate"}}{{else has tag="#nivel-3"}}{{t "to go deeper"}}{{else}}{{t "to get started"}}{{/has}}</span>

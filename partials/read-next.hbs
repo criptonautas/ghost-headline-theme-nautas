@@ -7,9 +7,9 @@
     </section>
 
     <div class="gh-topic gh-topic-grid">
-        <div class="gh-topic-content">
+        <div class="gh-topic-content gh-rows">
             {{#foreach posts}}
-                {{> "loop-grid" has_large_post=false}}
+                {{> "loop-grid" has_large_post=false rows=true}}
             {{/foreach}}
         </div>
     </div>

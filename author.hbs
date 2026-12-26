@@ -52,9 +52,9 @@
     <main class="gh-main gh-outer">
     <div class="gh-inner">
         <div class="gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
-            <div class="gh-topic-content gh-feed">
+            <div class="gh-topic-content gh-feed gh-rows">
                 {{#foreach posts}}
-                    {{> "loop-grid" has_large_post=false}}
+                    {{> "loop-grid" has_large_post=false rows=true}}
                 {{/foreach}}
             </div>
             {{#if pagination.next}}

@@ -3293,10 +3293,10 @@ body:not(.home-template) .gh-listing .gh-card .gh-card-link:nth-child(even) {
   }
 }
 
-/* Tag pages have no side column: three across on wide screens, as two were
-   most of the screen each. */
+/* Tag and author pages have no side column: three across on wide screens, as
+   two were most of the screen each. */
 @media screen and (min-width: 1200px) {
-  body.tag-template .gh-listing .gh-topic-content {
+  body:is(.tag-template, .author-template) .gh-listing .gh-topic-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -7247,4 +7247,199 @@ button.gh-author-social-link {
 
 .gh-videos-page {
   margin-top: var(--page-gap);
+}
+
+/* Featured rows (.gh-rows: more articles, tags, authors): a post starred in
+   Ghost takes a whole row, its picture behind the edge of a text panel, on the
+   left and on the right in turn. Dense, so the cards after it fill the row it
+   left short. */
+.gh-topic-grid .gh-rows {
+  grid-auto-flow: row dense;
+}
+
+body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
+  grid-column: 1 / -1;
+}
+
+/* Tablets: no 400px panels here, and the excerpt stays. */
+.gh-topic.gh-topic-grid .gh-rows .gh-card a.gh-card-link {
+  min-height: 0;
+  padding: 0;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card:not(.large) .gh-card-excerpt {
+  display: -webkit-box;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-link {
+  display: grid;
+  gap: 0;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-image {
+  transform: none;
+  box-shadow: none;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
+  position: relative;
+  z-index: 2;
+  margin: -2.4rem 1.2rem 0;
+  padding: 2.8rem 2.2rem;
+  border: 2px solid var(--color-base);
+  border-radius: 1rem;
+  background-color: var(--color-bg);
+  box-shadow: var(--cn-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-link:is(:hover, :focus-visible) .gh-card-wrapper {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-base);
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-title {
+  padding-bottom: 1.4rem;
+  font-size: 3.2rem;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-excerpt {
+  display: block;
+  max-width: 68ch;
+  margin: 0 0 1.6rem;
+  font-size: 1.75rem;
+  line-height: 1.6;
+}
+
+/* The stamp (partials/seal.hbs), astride the panel's top edge. */
+.gh-seal {
+  position: absolute;
+  top: -1.7rem;
+  left: 2.2rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--color-base);
+  border-radius: 0.6rem;
+  background-color: var(--cn-violeta-fill);
+  color: var(--cn-on-violeta);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media screen and (max-width: 767px) {
+  /* The channel band clear of the panel and its stamp. */
+  .gh-rows .gh-card.featured .gh-card-image:not(.is-cover) .gh-image-band {
+    bottom: 4.2rem;
+  }
+}
+
+/* Tag pages: the level alone, on the image's outer corner. */
+.gh-rows .gh-card.featured .gh-card-image > .gh-level {
+  right: auto;
+  left: 1.2rem;
+}
+
+@media screen and (min-width: 768px) {
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-link {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-image {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin-bottom: 4rem;
+    aspect-ratio: auto;
+  }
+
+  /* As tall as the panel, whatever the picture: laid over the box, inside
+     its 3px frame. */
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:not(.large) .gh-card-image img {
+    position: absolute;
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    aspect-ratio: auto;
+  }
+
+  /* Makes up for the edge under the panel; a cover keeps its title whole. */
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-image:not(.is-cover) img {
+    object-position: 90% center;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
+    grid-area: 1 / 2;
+    min-width: 0;
+    margin: 4rem 0 0 -4.8rem;
+    padding: 3.6rem 3.6rem 3.2rem;
+  }
+
+  .gh-rows .gh-card.featured .gh-image-band {
+    padding-right: 6rem;
+  }
+
+  .gh-seal {
+    left: 3.6rem;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-link {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-image {
+    grid-area: 1 / 2;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-image:not(.is-cover) img {
+    object-position: 10% center;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-wrapper {
+    grid-area: 1 / 1;
+    margin: 4rem -4.8rem 0 0;
+  }
+
+  .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-image-band {
+    padding-right: 1.2rem;
+    padding-left: 6rem;
+  }
+
+  .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-image > .gh-level {
+    right: 1.2rem;
+    left: auto;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-title {
+    font-size: 4.2rem;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
+    padding: 4.4rem 4.8rem 4rem;
+  }
+
+  .gh-seal {
+    left: 4.8rem;
+  }
+}
+
+/* A featured post without a picture: the panel alone. */
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured.no-image .gh-card-link {
+  display: block;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured.no-image .gh-card-link::before {
+  display: none;
+}
+
+.gh-topic.gh-topic-grid .gh-rows .gh-card.featured.no-image .gh-card-link .gh-card-wrapper {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
+    transition: none;
+  }
 }
