@@ -70,7 +70,7 @@
             link.setAttribute('rel', rel.join(' '));
         }
 
-        if (link.textContent.trim() && !link.querySelector('img, picture, video, svg, figure')) {
+        if (link.textContent.trim() && !link.querySelector('img, picture, video, svg, figure, .gh-ext')) {
             link.classList.add('is-external');
             markTail(link);
         }
