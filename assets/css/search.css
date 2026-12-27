@@ -515,6 +515,11 @@ html.ns-open {
     gap: 1.2rem;
 }
 
+/* A long post squeezed the author's line to nothing. */
+.ns__reader-topic > * {
+    flex-shrink: 0;
+}
+
 .ns__reader-topic > .ns__reader-summary {
     order: -1;
     margin: 0;
