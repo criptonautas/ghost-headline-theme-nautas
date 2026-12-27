@@ -190,7 +190,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1.2rem;
-    margin-top: 0.4rem;
+}
+
+/* Sets the stories apart from the answer above them. */
+.cn-anonist p.cn-anonist-label {
+    margin-top: 1.6rem;
+    color: var(--color-secondary-text);
+    font-size: 1.4rem;
 }
 
 .cn-anonist-from {
@@ -203,6 +209,7 @@
    last answer. */
 .cn-anonist button.cn-anonist-follow {
     justify-self: end;
+    margin-top: 2rem;
     border-color: var(--ghost-accent-color);
     color: var(--ghost-accent-color);
 }

@@ -96,17 +96,21 @@
         var nodes = entry.answer.split('\n\n').map(function (text) {
             return el('p', null, text);
         });
-        var links = el('div', 'cn-anonist-links');
-        links.append.apply(links, entry.links.map(link).filter(Boolean));
+        var found = entry.links.map(link).filter(Boolean);
+        if (found.length) {
+            var links = el('div', 'cn-anonist-links');
+            links.append.apply(links, found);
+            nodes.push(el('p', 'cn-anonist-label', root.dataset.links), links);
+        }
         if (entry.next) {
             var next = el('button', 'cn-anonist-follow', entry.next);
             next.type = 'button';
             next.addEventListener('click', function () {
                 start(entry.next);
             });
-            links = [links, next];
+            nodes.push(next);
         }
-        box.replaceChildren.apply(box, nodes.concat(links));
+        box.replaceChildren.apply(box, nodes);
     };
 
     // The question at the top, its answer under it.
