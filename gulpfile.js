@@ -13,7 +13,7 @@ const beeper = require('beeper');
 const zip = require('gulp-zip');
 
 // postcss plugins
-const easyimport = require('postcss-easy-import');
+const postcssImport = require('postcss-import');
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
 
@@ -85,7 +85,7 @@ function css(done) {
         src('assets/css/screen.css', {sourcemaps: true}),
         src('assets/css/home.css', {sourcemaps: true}),
         postcss([
-            easyimport,
+            postcssImport,
             mobileNavBreakpoint(),
             autoprefixer(),
             cssnano()
