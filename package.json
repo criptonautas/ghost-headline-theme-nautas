@@ -125,6 +125,11 @@
                 "type": "text",
                 "description": "n8n webhook for the feedback tab (idea / error / support). Empty hides the tab."
             },
+            "anonist_webhook": {
+                "type": "text",
+                "default": "https://api.criptonautas.co/webhook/blog-anonist",
+                "description": "n8n webhook that answers the questions to anonist. Empty hides them."
+            },
             "chat_channel": {
                 "type": "text",
                 "description": "Chat channel URL (…/chat/c/general/2). Empty hides it. Needs anonymous_users in its chat groups."

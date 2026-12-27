@@ -1,0 +1,209 @@
+/* Questions to anonist (partials/anonist.hbs): one column that reads as an
+   article, a thick line for the field, the sources as the site's ink cards. */
+.cn-anonist {
+    display: grid;
+    gap: 2.4rem;
+    padding-block: 2rem 6rem;
+}
+
+.cn-anonist p {
+    margin: 0;
+}
+
+.cn-anonist-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem 2rem;
+    color: var(--color-secondary-text);
+    font-size: 1.5rem;
+}
+
+.cn-anonist :is(.cn-anonist-new, .cn-anonist-next) {
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--ghost-accent-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cn-anonist-next {
+    justify-self: start;
+}
+
+.cn-anonist :is(.cn-anonist-title, .cn-anonist-question) {
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+}
+
+.cn-anonist h1 {
+    font-size: clamp(3.2rem, 2.4rem + 2vw, 4.8rem);
+}
+
+.cn-anonist h2.cn-anonist-question {
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 2.4rem;
+}
+
+.cn-anonist-intro {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.cn-anonist-intro p,
+.cn-anonist-wait {
+    color: var(--color-secondary-text);
+}
+
+.cn-anonist.is-chat :is(.cn-anonist-intro, .cn-anonist-topics),
+.cn-anonist-log:empty {
+    display: none;
+}
+
+.cn-anonist-log,
+.cn-anonist-log article,
+.cn-anonist-answer {
+    display: grid;
+    gap: 1.6rem;
+}
+
+.cn-anonist-log {
+    gap: 3.2rem;
+}
+
+/* Clear of the fixed bar when it scrolls into view. */
+.cn-anonist-log article {
+    scroll-margin-block: 10rem 2rem;
+}
+
+.cn-anonist-links,
+.cn-anonist-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 1.4rem;
+}
+
+.cn-anonist-topics {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.cn-anonist-topics p {
+    grid-column: 1 / -1;
+    color: var(--color-secondary-text);
+    font-size: 1.5rem;
+}
+
+.cn-anonist-link,
+.cn-anonist-topics button {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1.2rem 1.4rem;
+    border: 2px solid var(--color-base);
+    border-radius: 1rem;
+    background-color: var(--color-bg);
+    box-shadow: var(--cn-shadow-sm);
+    color: var(--color-base);
+    font: inherit;
+    font-size: 1.6rem;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.cn-anonist-link:is(:hover, :focus-visible),
+.cn-anonist-topics button:is(:hover, :focus-visible) {
+    transform: translate(-2px, -2px);
+}
+
+.cn-anonist-link span,
+.cn-anonist-note {
+    color: var(--color-secondary-text);
+    font-size: 1.4rem;
+}
+
+.cn-anonist-note a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.cn-anonist-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 3px solid var(--color-base);
+}
+
+.cn-anonist-form:focus-within {
+    border-color: var(--ghost-accent-color);
+}
+
+.cn-anonist-form input[name="question"] {
+    flex: 1;
+    min-width: 0;
+    padding: 1.2rem 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--color-base);
+    font: inherit;
+}
+
+.cn-anonist-form input::placeholder {
+    color: var(--color-secondary-text);
+    opacity: 1;
+}
+
+.cn-anonist-hp {
+    position: absolute;
+    left: -9999px;
+}
+
+.cn-anonist-form button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-bottom: 0.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.8rem;
+    background-color: var(--color-primary);
+    color: var(--cn-on-violeta);
+    cursor: pointer;
+}
+
+.cn-anonist-form button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.cn-anonist-form button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.cn-anonist-form svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.cn-anonist :is(a, button):focus-visible {
+    outline: 2px solid var(--ghost-accent-color);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cn-anonist * {
+        transition: none;
+    }
+}

@@ -1,0 +1,38 @@
+{{!-- Questions to anonist, no account: assets/js/anonist.js posts them to the
+    n8n webhook in the "Anonist webhook" setting, which searches the public
+    indexes and answers with up to three links. The first question takes the
+    title's place and each one after it goes below, as an article that grows. --}}
+{{#if @custom.anonist_webhook}}
+<section class="cn-anonist" data-webhook="{{@custom.anonist_webhook}}"
+    data-more="{{t "ask something else"}}" data-wait="{{t "searching the community…"}}"
+    data-limit="{{t "you reached today's limit, carry on in the community"}}"
+    data-error="{{t "anonist did not answer, try again in a minute"}}"
+    data-retry="{{t "try again"}}" data-community="{{t "community"}}">
+    <p class="cn-anonist-head">
+        <span>anonist · {{t "community bot"}}</span>
+        <button class="cn-anonist-new" type="button" hidden>{{t "+ new conversation"}}</button>
+    </p>
+    <div class="cn-anonist-intro">
+        <h1 class="cn-anonist-title">{{t "What do you want to know?"}}</h1>
+        <p>{{t "Searches the community and answers with links"}}</p>
+    </div>
+    <div class="cn-anonist-log" role="log"></div>
+    {{!-- No JavaScript, no answer: the button waits for the script. --}}
+    <form class="cn-anonist-form">
+        <input type="text" name="question" required maxlength="1000" autocomplete="off" enterkeyhint="send"
+            aria-label="{{t "write your question"}}" placeholder="{{t "write your question"}}">
+        {{!-- Honeypot: hidden from people, filled in by bots, dropped by n8n. --}}
+        <input class="cn-anonist-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" aria-label="{{t "ask"}}" disabled>{{> "icons/phosphor/arrow-up"}}</button>
+    </form>
+    <div class="cn-anonist-topics">
+        <p>{{t "or start with a topic"}}</p>
+        <button type="button" data-question="{{t "How do I start with bitcoin?"}}">{{t "bitcoin"}}</button>
+        <button type="button" data-question="{{t "How do I take care of my privacy?"}}">{{t "privacy"}}</button>
+        <button type="button" data-question="{{t "How do I start trading?"}}">{{t "trading"}}</button>
+        <button type="button" data-question="{{t "Which wallet can I use?"}}">{{t "wallets"}}</button>
+    </div>
+    <p class="cn-anonist-note">{{t "your chat stays in this browser"}}<br>{{t "do not write personal data or your seed phrase"}} · <a href="{{@site.url}}/privacidad/">{{t "privacy"}}</a></p>
+</section>
+{{> "community-dialog"}}
+{{/if}}

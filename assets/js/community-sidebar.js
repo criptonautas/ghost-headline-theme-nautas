@@ -26,7 +26,9 @@
     var aside = document.querySelector('.gh-community');
     var related = document.querySelector('.gh-community-related');
 
-    if ((!aside && !related) || !window.fetch || !window.Promise) {
+    var dialog = document.querySelector('.gh-community-dialog');
+
+    if ((!aside && !related && !dialog) || !window.fetch || !window.Promise) {
         return;
     }
 
@@ -55,7 +57,7 @@
     var mode = MODES[stored] ? stored : (MODES[preset] ? preset : 'top');
     var lang = document.documentElement.lang || undefined;
     // Both partials carry the same translated labels; either will do.
-    var labelled = aside || related;
+    var labelled = aside || related || dialog;
     var labels = {
         one: labelled.getAttribute('data-label-reply') || 'reply',
         other: labelled.getAttribute('data-label-replies') || 'replies',
@@ -546,7 +548,6 @@
      * keep the plain link. The post is the forum's HTML rebuilt with safe
      * tags only (forum-html.js); if it does not load, the dialog keeps the
      * title and the way to the forum. */
-    var dialog = document.querySelector('.gh-community-dialog');
     var openTopic = function (entry, meta) {
         var body = dialog.querySelector('.gh-community-dialog-body');
         dialog.querySelector('.gh-community-dialog-title').textContent = entry.title;
@@ -573,6 +574,9 @@
             if (!first || !current()) {
                 return;
             }
+            if (entry.replies === undefined) {
+                entry.replies = topic.posts_count - 1;
+            }
             if (R) {
                 var form = plurals && plurals.select(entry.replies) === 'one' ? labels.one : labels.other;
                 R.fill({
@@ -591,6 +595,10 @@
     };
 
     if (dialog) {
+        // anonist's links open here too (anonist.js): {id, title, url}.
+        window.NautasOpenTopic = dialog.showModal && function (entry) {
+            openTopic(entry, el('span'));
+        };
         dialog.querySelector('.gh-community-dialog-close').addEventListener('click', function () {
             dialog.close();
         });

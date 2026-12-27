@@ -1,0 +1,13 @@
+{{!-- A forum topic, read in place: community-sidebar.js fills it. One per page. --}}
+<dialog class="gh-community-dialog" aria-labelledby="gh-community-dialog-title"
+    data-label-reply="{{t "reply"}}" data-label-replies="{{t "replies"}}">
+    <header class="gh-community-dialog-head">
+        <h3 class="gh-community-dialog-title" id="gh-community-dialog-title"></h3>
+        <p class="gh-community-dialog-meta"></p>
+    </header>
+    <div class="gh-community-dialog-body"></div>
+    <footer class="gh-community-dialog-foot">
+        <a class="gh-community-dialog-out" target="_blank" rel="noopener">{{t "view in the community"}} {{> "icons/phosphor/arrow-square-out"}}</a>
+        <button class="gh-community-dialog-close" type="button">{{t "Close"}}</button>
+    </footer>
+</dialog>
