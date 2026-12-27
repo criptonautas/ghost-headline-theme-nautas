@@ -1,146 +1,234 @@
-/* Questions to anonist (partials/anonist.hbs): one column that reads as an
-   article, a thick line for the field, the sources as the site's ink cards. */
-.cn-anonist {
-    display: grid;
-    gap: 2.4rem;
-    padding-block: 2rem 6rem;
+/* Questions to anonist (partials/anonist.hbs): a chat as tall as the screen,
+   the talk scrolling between a head and the field. An ink card from 768px, the
+   whole width below. */
+.cn-anonist-page {
+    /* Under the top bar: 100px from 992px, less below. */
+    --cn-anonist-top: 100px;
+    padding-bottom: 4rem;
 }
 
-.cn-anonist p {
+@media (max-width: 991px) {
+    .cn-anonist-page {
+        --cn-anonist-top: 64px;
+    }
+}
+
+.cn-anonist {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    box-sizing: border-box;
+    width: min(76rem, 100% - 4rem);
+    height: calc(100vh - var(--cn-anonist-top) - 4rem);
+    height: calc(100dvh - var(--cn-anonist-top) - 4rem);
+    min-height: 44rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 2px solid var(--color-base);
+    border-radius: 1.2rem;
+    background-color: var(--color-bg);
+    box-shadow: var(--cn-shadow-raised);
+}
+
+.cn-anonist :is(h1, h2, p) {
     margin: 0;
+    padding: 0;
+}
+
+.cn-anonist button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.cn-anonist-mask {
+    flex: none;
+    width: 48px;
+    height: 48px;
 }
 
 .cn-anonist-head {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.4rem 2rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.6rem;
+    border-bottom: 2px solid var(--color-base);
+}
+
+.cn-anonist-head h1 {
+    flex: 1;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.cn-anonist-head h1 span {
+    display: block;
     color: var(--color-secondary-text);
-    font-size: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 .cn-anonist :is(.cn-anonist-new, .cn-anonist-next) {
-    padding: 0.4rem 0;
+    padding: 0.8rem 0;
     border: 0;
     background: none;
     color: var(--ghost-accent-color);
-    font: inherit;
-    cursor: pointer;
+    font-size: 1.5rem;
 }
 
-.cn-anonist-next {
-    justify-self: start;
-}
-
-.cn-anonist :is(.cn-anonist-title, .cn-anonist-question) {
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-}
-
-.cn-anonist h1 {
-    font-size: clamp(3.2rem, 2.4rem + 2vw, 4.8rem);
-}
-
-.cn-anonist h2.cn-anonist-question {
-    padding-top: 2.4rem;
-    border-top: 1px solid var(--color-border);
-    font-size: 2.4rem;
+.cn-anonist-body {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 
 .cn-anonist-intro {
     display: grid;
-    gap: 1.2rem;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 2.4rem 1.6rem;
+    text-align: center;
 }
 
-.cn-anonist-intro p,
-.cn-anonist-wait {
+.cn-anonist-intro .cn-anonist-mask {
+    width: 96px;
+    height: 96px;
+}
+
+.cn-anonist-intro h2 {
+    font-size: clamp(2.6rem, 2rem + 1.6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.cn-anonist-intro p {
     color: var(--color-secondary-text);
+    font-size: 1.6rem;
 }
 
-.cn-anonist.is-chat :is(.cn-anonist-intro, .cn-anonist-topics),
+.cn-anonist-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.6rem;
+}
+
+.cn-anonist-topics button,
+.cn-anonist-link {
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--color-base);
+    border-radius: 0.8rem;
+    background-color: var(--color-bg);
+    box-shadow: var(--cn-shadow-sm);
+    color: var(--color-base);
+    font-size: 1.5rem;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.cn-anonist-topics button:is(:hover, :focus-visible),
+.cn-anonist-link:is(:hover, :focus-visible) {
+    transform: translate(-2px, -2px);
+}
+
+.cn-anonist.is-chat .cn-anonist-intro,
 .cn-anonist-log:empty {
     display: none;
 }
 
-.cn-anonist-log,
-.cn-anonist-log article,
-.cn-anonist-answer {
+.cn-anonist-log article {
     display: grid;
     gap: 1.6rem;
+    padding: 2rem 1.6rem;
+}
+
+/* Room under the last one, so its question can reach the top. */
+.cn-anonist-log article:last-child {
+    box-sizing: border-box;
+    min-height: 100%;
+    align-content: start;
 }
 
 .cn-anonist-log {
-    gap: 3.2rem;
+    height: 100%;
 }
 
-/* Clear of the fixed bar when it scrolls into view. */
-.cn-anonist-log article {
-    scroll-margin-block: 10rem 2rem;
+/* What the person asks: a violet bubble on the right. */
+.cn-anonist h2.cn-anonist-question {
+    justify-self: end;
+    max-width: 85%;
+    padding: 1rem 1.4rem;
+    border-radius: 1.2rem 1.2rem 0.2rem;
+    background-color: var(--color-primary);
+    color: var(--cn-on-violeta);
+    font-size: 1.7rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-.cn-anonist-links,
-.cn-anonist-topics {
+.cn-anonist-answer {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-    gap: 1.4rem;
+    justify-items: start;
+    gap: 1.2rem;
+    font-size: 1.7rem;
+    line-height: 1.55;
 }
 
-.cn-anonist-topics {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+.cn-anonist-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 0.4rem;
 }
 
-.cn-anonist-topics p {
-    grid-column: 1 / -1;
+.cn-anonist-link span {
+    display: block;
     color: var(--color-secondary-text);
-    font-size: 1.5rem;
+    font-size: 1.3rem;
 }
 
-.cn-anonist-link,
-.cn-anonist-topics button {
-    display: grid;
-    align-content: start;
-    gap: 0.4rem;
-    padding: 1.2rem 1.4rem;
-    border: 2px solid var(--color-base);
-    border-radius: 1rem;
-    background-color: var(--color-bg);
-    box-shadow: var(--cn-shadow-sm);
-    color: var(--color-base);
-    font: inherit;
-    font-size: 1.6rem;
-    line-height: 1.35;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-}
-
-.cn-anonist-link:is(:hover, :focus-visible),
-.cn-anonist-topics button:is(:hover, :focus-visible) {
-    transform: translate(-2px, -2px);
-}
-
-.cn-anonist-link span,
-.cn-anonist-note {
+/* Waiting: a violet block that blinks as a cursor does. */
+.cn-anonist-wait {
     color: var(--color-secondary-text);
-    font-size: 1.4rem;
 }
 
-.cn-anonist-note a {
-    color: inherit;
-    text-decoration: underline;
+.cn-anonist-wait::after {
+    content: "";
+    display: inline-block;
+    width: 0.9rem;
+    height: 1.7rem;
+    margin-left: 0.6rem;
+    background-color: var(--ghost-accent-color);
+    vertical-align: text-bottom;
+    animation: cn-anonist-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes cn-anonist-blink {
+    to {
+        opacity: 0;
+    }
 }
 
 .cn-anonist-form {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    border-bottom: 3px solid var(--color-base);
+    gap: 0.8rem;
+    margin: 0 1.6rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.4rem;
+    border: 2px solid var(--color-base);
+    border-radius: 1rem;
 }
 
 .cn-anonist-form:focus-within {
@@ -150,12 +238,13 @@
 .cn-anonist-form input[name="question"] {
     flex: 1;
     min-width: 0;
-    padding: 1.2rem 0;
+    padding: 0.8rem 0;
     border: 0;
     outline: 0;
     background: none;
     color: var(--color-base);
     font: inherit;
+    font-size: 1.7rem;
 }
 
 .cn-anonist-form input::placeholder {
@@ -172,15 +261,13 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 4.4rem;
-    height: 4.4rem;
-    margin-bottom: 0.6rem;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 0.8rem;
+    border-radius: 0.6rem;
     background-color: var(--color-primary);
     color: var(--cn-on-violeta);
-    cursor: pointer;
 }
 
 .cn-anonist-form button:hover {
@@ -197,13 +284,57 @@
     height: 2rem;
 }
 
+.cn-anonist p.cn-anonist-note {
+    padding: 0.8rem 1.6rem 1rem;
+    color: var(--color-secondary-text);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
 .cn-anonist :is(a, button):focus-visible {
     outline: 2px solid var(--ghost-accent-color);
     outline-offset: 3px;
 }
 
+/* Only the logo and the theme toggle stay on the bar - on phones the menu
+   too - and no tab floats over the chat. visibility, so the bar's grid holds. */
+body:has(.cn-anonist-page) :is(.gh-head-search, .gh-head-search-field),
+body:not(.is-head-open):has(.cn-anonist-page) :is(.gh-head-menu, .gh-head-menu .nav > li) {
+    visibility: hidden !important;
+}
+
+body:has(.cn-anonist-page) :is(.cn-chat, .cn-feedback-tab, .gh-to-top, .gh-head-bar-feedback) {
+    display: none !important;
+}
+
+/* The rule between the menu and the toggle goes with the menu. */
+body:has(.cn-anonist-page) #gh-head .gh-head-actions {
+    border-color: transparent;
+}
+
+body:has(.cn-anonist-page) #gh-head .gh-head-actions::before {
+    content: none;
+}
+
+@media (max-width: 767px) {
+    .cn-anonist {
+        width: 100%;
+        height: calc(100vh - var(--cn-anonist-top));
+        height: calc(100dvh - var(--cn-anonist-top));
+        border-width: 2px 0 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .cn-anonist-page {
+        padding-bottom: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cn-anonist * {
+        animation: none;
         transition: none;
     }
 }

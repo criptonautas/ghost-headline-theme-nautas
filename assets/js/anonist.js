@@ -10,6 +10,7 @@
     }
     var STORE = 'cn-anonist';
     var TIMEOUT = 60000;
+    var body = root.querySelector('.cn-anonist-body');
     var log = root.querySelector('.cn-anonist-log');
     var form = root.querySelector('.cn-anonist-form');
     var fresh = root.querySelector('.cn-anonist-new');
@@ -74,15 +75,20 @@
         box.replaceChildren.apply(box, nodes.concat(links));
     };
 
+    // The question at the top, its answer under it.
+    var show = function (item) {
+        body.scrollTop = item.offsetTop;
+    };
+
     var add = function (question) {
         root.classList.add('is-chat');
         fresh.hidden = false;
         input.placeholder = root.dataset.more;
         var item = el('article');
-        // The first question is the page's title.
-        item.appendChild(el(log.children.length ? 'h2' : 'h1', 'cn-anonist-question', question));
+        item.appendChild(el('h2', 'cn-anonist-question', question));
         var box = item.appendChild(el('div', 'cn-anonist-answer'));
         log.appendChild(item);
+        show(item);
         return box;
     };
 
@@ -122,7 +128,7 @@
             fill(box, entry);
             chat.push(entry);
             save();
-            box.parentNode.scrollIntoView({block: 'nearest'});
+            show(box.parentNode);
         }).catch(function (error) {
             if (mine !== round) {
                 return;
@@ -156,16 +162,15 @@
         var box = add(question);
         input.value = '';
         ask(question, box);
-        box.parentNode.scrollIntoView({block: 'nearest'});
     };
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         start(input.value.trim());
     });
-    root.querySelectorAll('[data-question]').forEach(function (button) {
+    root.querySelectorAll('.cn-anonist-topics button').forEach(function (button) {
         button.addEventListener('click', function () {
-            start(button.dataset.question);
+            start(button.textContent);
         });
     });
     fresh.addEventListener('click', function () {
@@ -183,7 +188,9 @@
     try {
         chat = JSON.parse(window.localStorage.getItem(STORE)) || [];
         chat.forEach(function (entry) {
-            fill(add(entry.question), entry);
+            var box = add(entry.question);
+            fill(box, entry);
+            show(box.parentNode);
         });
     } catch (e) {
         chat = [];

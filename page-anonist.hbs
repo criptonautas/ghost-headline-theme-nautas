@@ -1,10 +1,10 @@
 {{!< default}}
-{{!-- /anonist/: the Ghost page with the slug "anonist", questions to anonist at full size. --}}
+{{!-- /anonist/: the Ghost page with the slug "anonist", a chat that fills the
+    screen. anonist.css quiets the top bar and the floating tabs on it. --}}
 <main class="gh-main">
 {{#post}}
-    <article class="gh-article gh-canvas {{post_class}}">
+    <article class="cn-anonist-page {{post_class}}">
         {{> "anonist"}}
-        {{content}}
     </article>
 {{/post}}
 </main>
