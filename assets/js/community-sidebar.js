@@ -548,6 +548,8 @@
      * keep the plain link. The post is the forum's HTML rebuilt with safe
      * tags only (forum-html.js); if it does not load, the dialog keeps the
      * title and the way to the forum. */
+    // anonist's page (anonist.hbs): beside the talk, in the same card, not over it.
+    var inChat = dialog && dialog.closest('.cn-anonist');
     var openTopic = function (entry, meta) {
         var body = dialog.querySelector('.gh-community-dialog-body');
         dialog.querySelector('.gh-community-dialog-title').textContent = entry.title;
@@ -557,7 +559,7 @@
         body.setAttribute('aria-busy', 'true');
         // Back where the reader was on close (community.css locks the page meanwhile).
         dialog.dataset.scrollY = String(window.scrollY);
-        dialog.showModal();
+        dialog[inChat ? 'show' : 'showModal']();
 
         // A later card may have been opened meanwhile.
         var current = function () {
@@ -603,6 +605,9 @@
             dialog.close();
         });
         dialog.addEventListener('close', function () {
+            if (inChat) {
+                return;
+            }
             window.scrollTo({top: Number(dialog.dataset.scrollY) || 0, behavior: 'instant'});
         });
         // A click on the backdrop lands on the <dialog> itself.

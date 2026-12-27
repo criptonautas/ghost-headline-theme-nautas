@@ -50,11 +50,15 @@
         if (url.protocol !== 'https:') {
             return null;
         }
-        var a = el('a', 'cn-anonist-link', item.title);
+        // The site's marker for links that leave it, on the last word as external-links.js does.
+        var title = String(item.title);
+        var cut = title.lastIndexOf(' ') + 1;
+        var a = el('a', 'cn-anonist-link is-external', title.slice(0, cut));
+        a.appendChild(el('span', 'gh-ext', title.slice(cut)));
         a.href = url.href;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.appendChild(el('span', null, root.dataset.community));
+        a.appendChild(el('span', 'cn-anonist-from', root.dataset.community));
         var topic = url.pathname.match(/^\/t\/(?:[^/]+\/)?(\d+)/);
         a.addEventListener('click', function (event) {
             if (!topic || !window.NautasOpenTopic || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -175,6 +179,10 @@
     });
     fresh.addEventListener('click', function () {
         round += 1;
+        var story = root.querySelector('dialog[open]');
+        if (story) {
+            story.close();
+        }
         chat = [];
         save();
         log.replaceChildren();
@@ -183,6 +191,14 @@
         send.disabled = false;
         input.placeholder = placeholder;
         input.focus();
+    });
+
+    // A story open beside the talk is not a modal: Escape is ours to handle.
+    root.addEventListener('keydown', function (event) {
+        var story = root.querySelector('dialog[open]');
+        if (event.key === 'Escape' && story) {
+            story.close();
+        }
     });
 
     try {

@@ -16,6 +16,7 @@
 .cn-anonist {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr);
     box-sizing: border-box;
     width: min(76rem, 100% - 4rem);
     height: calc(100vh - var(--cn-anonist-top) - 4rem);
@@ -193,7 +194,7 @@
     margin-top: 0.4rem;
 }
 
-.cn-anonist-link span {
+.cn-anonist-from {
     display: block;
     color: var(--color-secondary-text);
     font-size: 1.3rem;
@@ -295,6 +296,59 @@
 .cn-anonist :is(a, button):focus-visible {
     outline: 2px solid var(--ghost-accent-color);
     outline-offset: 3px;
+}
+
+/* A story, read inside the card: over the talk where there is no room for
+   both, to its left from 992px, where the card widens for it. */
+.cn-anonist .gh-community-dialog {
+    position: relative;
+    z-index: 1;
+    grid-row: 2 / -1;
+    grid-column: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.cn-anonist > :not(dialog) {
+    grid-column: 1;
+}
+
+.cn-anonist > .cn-anonist-head {
+    grid-row: 1;
+    grid-column: 1 / -1;
+}
+
+.cn-anonist > .cn-anonist-body {
+    grid-row: 2;
+}
+
+.cn-anonist > .cn-anonist-form {
+    grid-row: 3;
+}
+
+.cn-anonist > .cn-anonist-note {
+    grid-row: 4;
+}
+
+@media (min-width: 992px) {
+    .cn-anonist:has(dialog[open]) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        width: min(120rem, 100% - 4rem);
+    }
+
+    .cn-anonist:has(dialog[open]) > :not(dialog, .cn-anonist-head) {
+        grid-column: 2;
+    }
+
+    .cn-anonist .gh-community-dialog {
+        border-right: 2px solid var(--color-base);
+    }
 }
 
 /* Only the logo and the theme toggle stay on the bar - on phones the menu

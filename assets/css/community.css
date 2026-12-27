@@ -880,7 +880,7 @@ html[data-theme="dark"] .gh-mascot:not(.is-mask) svg {
 }
 
 /* Open, the page under it stays put: its scroll does not chain to the page. */
-html:has(.gh-community-dialog[open]) {
+html:has(.gh-community-dialog:modal) {
     overflow: hidden;
 }
 
