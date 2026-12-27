@@ -87,6 +87,7 @@
 
 .cn-anonist-intro {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: center;
     gap: 1rem;
@@ -122,8 +123,7 @@
     margin-top: 1.6rem;
 }
 
-.cn-anonist-topics button,
-.cn-anonist-link {
+.cn-anonist :is(.cn-anonist-topics button, .cn-anonist-link, .cn-anonist-follow) {
     padding: 0.8rem 1.4rem;
     border: 2px solid var(--color-base);
     border-radius: 0.8rem;
@@ -137,8 +137,7 @@
     transition: transform 0.15s ease;
 }
 
-.cn-anonist-topics button:is(:hover, :focus-visible),
-.cn-anonist-link:is(:hover, :focus-visible) {
+.cn-anonist :is(.cn-anonist-topics button, .cn-anonist-link, .cn-anonist-follow):is(:hover, :focus-visible) {
     transform: translate(-2px, -2px);
 }
 
@@ -198,6 +197,65 @@
     display: block;
     color: var(--color-secondary-text);
     font-size: 1.3rem;
+}
+
+/* The question to carry on with, as the person would ask it: only under the
+   last answer. */
+.cn-anonist button.cn-anonist-follow {
+    justify-self: end;
+    border-color: var(--ghost-accent-color);
+    color: var(--ghost-accent-color);
+}
+
+.cn-anonist-log article:not(:last-child) .cn-anonist-follow,
+.cn-anonist.is-done :is(.cn-anonist-follow, .cn-anonist-topics),
+.cn-anonist [hidden] {
+    display: none;
+}
+
+.cn-anonist-past {
+    width: min(100%, 48rem);
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    text-align: left;
+}
+
+.cn-anonist-past h3 {
+    margin: 0;
+    color: var(--color-secondary-text);
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.cn-anonist-past ul {
+    margin: 0.6rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cn-anonist-past li {
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cn-anonist-past button {
+    padding: 1rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-base);
+}
+
+.cn-anonist-past li button {
+    width: 100%;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cn-anonist-past button:hover,
+.cn-anonist-past .cn-anonist-clear {
+    color: var(--ghost-accent-color);
 }
 
 /* Waiting: a violet block that blinks as a cursor does. */
@@ -285,6 +343,28 @@
     height: 2rem;
 }
 
+.cn-anonist p.cn-anonist-done {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.6rem;
+    padding: 1rem 1.6rem 0;
+    font-size: 1.6rem;
+}
+
+.cn-anonist p.cn-anonist-done[hidden] {
+    display: none;
+}
+
+.cn-anonist-done a {
+    padding: 1rem 1.6rem;
+    border-radius: 0.8rem;
+    background-color: var(--color-primary);
+    color: var(--cn-on-violeta);
+    text-decoration: none;
+}
+
 .cn-anonist p.cn-anonist-note {
     padding: 0.8rem 1.6rem 1rem;
     color: var(--color-secondary-text);
@@ -328,7 +408,7 @@
     grid-row: 2;
 }
 
-.cn-anonist > .cn-anonist-form {
+.cn-anonist > :is(.cn-anonist-form, .cn-anonist-done) {
     grid-row: 3;
 }
 

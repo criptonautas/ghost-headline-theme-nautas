@@ -1,7 +1,7 @@
 /* Questions to anonist (partials/anonist.hbs), answered by the n8n workflow
- * blog-anonist-answer: {question, history, lang, website} in, {answer, links}
- * out. The conversation lives only in this browser. Answers are set as text,
- * never as HTML.
+ * blog-anonist-answer: {question, history, lang, website} in,
+ * {answer, links, next} out. The conversations live only in this browser.
+ * Answers are set as text, never as HTML.
  */
 (function () {
     var root = document.querySelector('.cn-anonist');
@@ -10,6 +10,9 @@
     }
     var STORE = 'cn-anonist';
     var TIMEOUT = 60000;
+    var KEPT = 10;
+    // An invitation to join, not a lock: nginx holds the real limit.
+    var DAILY = 5;
     var body = root.querySelector('.cn-anonist-body');
     var log = root.querySelector('.cn-anonist-log');
     var form = root.querySelector('.cn-anonist-form');
@@ -18,6 +21,12 @@
     var send = form.querySelector('button');
     var placeholder = input.placeholder;
     var forum = document.documentElement.getAttribute('data-discourse') || '';
+    var past = root.querySelector('.cn-anonist-past');
+    var done = root.querySelector('.cn-anonist-done');
+    var note = root.querySelector('.cn-anonist-note');
+    var noteText = note.textContent;
+    // chats: latest first. open: the first one is on screen. asked: questions answered on that day.
+    var store = {chats: [], open: false, day: '', asked: 0};
     var chat = [];
     // Grows with each new conversation: an answer still on its way to an old one is dropped.
     var round = 0;
@@ -36,8 +45,21 @@
     // Storage can throw (private mode, blocked site data): the chat then lasts as long as the page.
     var save = function () {
         try {
-            window.localStorage.setItem(STORE, JSON.stringify(chat));
+            window.localStorage.setItem(STORE, JSON.stringify(store));
         } catch (e) {}
+    };
+
+    var left = function () {
+        return store.day === new Date().toDateString() ? Math.max(0, DAILY - store.asked) : DAILY;
+    };
+
+    // What is left today: the note says so near the end, then the field gives way to the community.
+    var count = function () {
+        var n = left();
+        note.textContent = root.getAttribute('data-left-' + n) || noteText;
+        form.hidden = !n;
+        done.hidden = !!n;
+        root.classList.toggle('is-done', !n);
     };
 
     var link = function (item) {
@@ -59,13 +81,13 @@
         a.target = '_blank';
         a.rel = 'noopener';
         a.appendChild(el('span', 'cn-anonist-from', root.dataset.community));
-        var topic = url.pathname.match(/^\/t\/(?:[^/]+\/)?(\d+)/);
+        var topic = url.pathname.match(/^\/t\/(?:[^/]+\/)?(\d+)(?:\/(\d+))?/);
         a.addEventListener('click', function (event) {
             if (!topic || !window.NautasOpenTopic || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
                 return;
             }
             event.preventDefault();
-            window.NautasOpenTopic({id: topic[1], title: item.title, url: url.href});
+            window.NautasOpenTopic({id: topic[1], post: Number(topic[2]), title: item.title, url: url.href});
         });
         return a;
     };
@@ -76,6 +98,14 @@
         });
         var links = el('div', 'cn-anonist-links');
         links.append.apply(links, entry.links.map(link).filter(Boolean));
+        if (entry.next) {
+            var next = el('button', 'cn-anonist-follow', entry.next);
+            next.type = 'button';
+            next.addEventListener('click', function () {
+                start(entry.next);
+            });
+            links = [links, next];
+        }
         box.replaceChildren.apply(box, nodes.concat(links));
     };
 
@@ -128,10 +158,17 @@
             if (mine !== round) {
                 return;
             }
-            var entry = {question: question, answer: String(body.answer), links: body.links || []};
+            var entry = {question: question, answer: String(body.answer), links: body.links || [], next: String(body.next || '')};
             fill(box, entry);
             chat.push(entry);
+            if (store.chats[0] !== chat) {
+                store.chats = [chat].concat(store.chats).slice(0, KEPT);
+            }
+            store.open = true;
+            store.asked = DAILY - left() + 1;
+            store.day = new Date().toDateString();
             save();
+            count();
             show(box.parentNode);
         }).catch(function (error) {
             if (mine !== round) {
@@ -160,12 +197,40 @@
     };
 
     var start = function (question) {
-        if (!question || send.disabled) {
+        if (!question || send.disabled || !left()) {
             return;
         }
         var box = add(question);
         input.value = '';
         ask(question, box);
+    };
+
+    var resume = function () {
+        chat.forEach(function (entry) {
+            var box = add(entry.question);
+            fill(box, entry);
+            show(box.parentNode);
+        });
+    };
+
+    // The conversations before this one, on the first screen.
+    var list = function () {
+        past.hidden = !store.chats.length;
+        past.querySelector('ul').replaceChildren.apply(past.querySelector('ul'), store.chats.map(function (old) {
+            var item = el('li');
+            var button = item.appendChild(el('button', null, old[0].question));
+            button.type = 'button';
+            button.addEventListener('click', function () {
+                chat = old;
+                store.chats = [old].concat(store.chats.filter(function (other) {
+                    return other !== old;
+                }));
+                store.open = true;
+                save();
+                resume();
+            });
+            return item;
+        }));
     };
 
     form.addEventListener('submit', function (event) {
@@ -184,7 +249,9 @@
             story.close();
         }
         chat = [];
+        store.open = false;
         save();
+        list();
         log.replaceChildren();
         root.classList.remove('is-chat');
         fresh.hidden = true;
@@ -192,6 +259,16 @@
         input.placeholder = placeholder;
         input.focus();
     });
+    past.querySelector('.cn-anonist-clear').addEventListener('click', function () {
+        if (window.confirm(root.dataset.clear)) {
+            store.chats = [];
+            save();
+            list();
+            input.focus();
+        }
+    });
+    // The page may have stayed open since yesterday.
+    document.addEventListener('visibilitychange', count);
 
     // A story open beside the talk is not a modal: Escape is ours to handle.
     root.addEventListener('keydown', function (event) {
@@ -202,14 +279,16 @@
     });
 
     try {
-        chat = JSON.parse(window.localStorage.getItem(STORE)) || [];
-        chat.forEach(function (entry) {
-            var box = add(entry.question);
-            fill(box, entry);
-            show(box.parentNode);
-        });
-    } catch (e) {
-        chat = [];
-    }
+        var saved = JSON.parse(window.localStorage.getItem(STORE));
+        if (saved && Array.isArray(saved.chats)) {
+            store = saved;
+        }
+        if (store.open && store.chats.length) {
+            chat = store.chats[0];
+            resume();
+        }
+    } catch (e) {}
+    list();
+    count();
     send.disabled = false;
 })();

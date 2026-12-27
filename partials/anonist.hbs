@@ -6,7 +6,10 @@
     data-more="{{t "ask something else"}}" data-wait="{{t "searching the community…"}}"
     data-limit="{{t "you reached today's limit, carry on in the community"}}"
     data-error="{{t "anonist did not answer, try again in a minute"}}"
-    data-retry="{{t "try again"}}" data-community="{{t "community"}}">
+    data-retry="{{t "try again"}}" data-community="{{t "community"}}"
+    data-left-2="{{t "you have 2 questions left today · do not share your seed"}}"
+    data-left-1="{{t "you have 1 question left today · do not share your seed"}}"
+    data-clear="{{t "Delete all your conversations from this browser?"}}">
     <header class="cn-anonist-head">
         <svg class="cn-anonist-mask" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="{{asset "images/anonist-sprite.svg"}}#anonist-48-mask-idle"/></svg>
         <h1>anonist <span>{{t "community bot"}}</span></h1>
@@ -18,10 +21,15 @@
             <h2>{{t "What do you want to know?"}}</h2>
             <p>{{t "Searches the community and answers with links"}}</p>
             <div class="cn-anonist-topics" role="group" aria-label="{{t "or start with a topic"}}">
-                <button type="button">{{t "How do I start with bitcoin?"}}</button>
+                <button type="button">{{t "How do I buy and store bitcoin?"}}</button>
                 <button type="button">{{t "How do I take care of my privacy?"}}</button>
                 <button type="button">{{t "How do I start trading?"}}</button>
                 <button type="button">{{t "Which wallet can I use?"}}</button>
+            </div>
+            <div class="cn-anonist-past" hidden>
+                <h3>{{t "previous conversations"}}</h3>
+                <ul></ul>
+                <button class="cn-anonist-clear" type="button">{{t "delete all"}}</button>
             </div>
         </div>
         <div class="cn-anonist-log" role="log"></div>
@@ -34,6 +42,11 @@
         {{!-- No JavaScript, no answer: the button waits for the script. --}}
         <button type="submit" aria-label="{{t "ask"}}" disabled>{{> "icons/phosphor/arrow-up"}}</button>
     </form>
+    {{!-- Takes the field's place after the day's last question. --}}
+    <p class="cn-anonist-done" hidden>
+        {{t "you reached today's 5, carry on in the community"}}
+        <a href="{{@custom.discourse_url}}">{{t "enter the community"}}</a>
+    </p>
     <p class="cn-anonist-note">{{t "saved only in this browser · do not share your seed"}}</p>
     {{> "community-dialog"}}
 </section>

@@ -571,8 +571,11 @@
         body.classList.toggle('ns__reader-topic', !!R);
         dialog.querySelector('.gh-community-dialog-meta').hidden = !!R;
 
-        getJSON('/t/' + entry.id + '.json', entry.locked).then(function (topic) {
-            var first = topic && topic.post_stream && topic.post_stream.posts && topic.post_stream.posts[0];
+        // anonist links to the reply it read; if that is gone, the topic's first post.
+        var reply = entry.post > 1 ? getJSON('/posts/by_number/' + entry.id + '/' + entry.post + '.json').then(null, function () {}) : null;
+        Promise.all([getJSON('/t/' + entry.id + '.json', entry.locked), reply]).then(function (found) {
+            var topic = found[0];
+            var first = found[1] || (topic && topic.post_stream && topic.post_stream.posts && topic.post_stream.posts[0]);
             if (!first || !current()) {
                 return;
             }
@@ -584,6 +587,7 @@
                 R.fill({
                     id: first.id,
                     topic_id: entry.id,
+                    post: found[1],
                     reply_count: entry.replies,
                     replies_label: entry.replies ? entry.replies + ' ' + form : '',
                     text: ''
@@ -597,7 +601,7 @@
     };
 
     if (dialog) {
-        // anonist's links open here too (anonist.js): {id, title, url}.
+        // anonist's links open here too (anonist.js): {id, post, title, url}.
         window.NautasOpenTopic = dialog.showModal && function (entry) {
             openTopic(entry, el('span'));
         };

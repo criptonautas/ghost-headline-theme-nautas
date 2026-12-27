@@ -664,26 +664,26 @@
         return data && data.details && data.details.created_by && data.details.created_by.username;
     };
 
-    /* Who opened the topic, their karma (the forum's gamification score),
+    /* Who opened the topic - or wrote `post`, when a reply is shown - their karma (the forum's gamification score),
      * when, and the last reply: the line under the title. */
-    var about = function (box, topicData, alive) {
+    var about = function (box, topicData, alive, post) {
         var line = meta([]);
         line.classList.add('ns__reader-about');
         line.hidden = true;
         box.insertBefore(line, box.firstChild);
         topicData
             .then(function (data) {
-                var by = topicAuthor(data);
+                var by = post ? post.username : topicAuthor(data);
                 if (!alive() || !by) {
                     return;
                 }
-                var face = avatar(data.details.created_by);
+                var face = avatar(post || data.details.created_by);
                 var words = document.createElement('span');
                 var fill = function (score) {
                     words.textContent = [
                         '@' + by,
                         score ? Number(score).toLocaleString(document.documentElement.lang || 'es', { useGrouping: 'always' }) + ' karma' : '',
-                        date(data.created_at),
+                        date((post || data).created_at),
                         data.posts_count > 1 ? t('last reply') + ' ' + date(data.last_posted_at) : ''
                     ].filter(Boolean).join(' - ');
                     line.hidden = false;
@@ -756,7 +756,7 @@
             // One request for the line under the title and the avatars.
             var topicData = topic ? forumJSON('/t/' + topic + '.json') : null;
             if (topic) {
-                about(box, topicData, alive);
+                about(box, topicData, alive, hit.post);
             }
             // A translation's id is the post's plus its language ("359844-en").
             var postId = String(hit.id).split('-')[0];
