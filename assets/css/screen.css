@@ -7410,13 +7410,13 @@ body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
 
 @media screen and (min-width: 768px) {
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-link {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: 1fr 2fr;
   }
 
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-image {
     grid-area: 1 / 1;
     min-width: 0;
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
     aspect-ratio: auto;
   }
 
@@ -7438,8 +7438,19 @@ body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
     grid-area: 1 / 2;
     min-width: 0;
-    margin: 4rem 0 0 -4.8rem;
-    padding: 3.6rem 3.6rem 3.2rem;
+    margin: 3rem 0 0 -4.8rem;
+    padding: 3rem 3.2rem 2.6rem;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-title {
+    padding-bottom: 1rem;
+    font-size: 2.8rem;
+  }
+
+  .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-excerpt {
+    margin-bottom: 1.2rem;
+    font-size: 1.6rem;
+    line-height: 1.5;
   }
 
   .gh-rows .gh-card.featured .gh-image-band {
@@ -7447,11 +7458,11 @@ body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
   }
 
   .gh-seal {
-    left: 3.6rem;
+    left: 3.2rem;
   }
 
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-link {
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 2fr 1fr;
   }
 
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-image {
@@ -7464,7 +7475,7 @@ body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
 
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-card-wrapper {
     grid-area: 1 / 1;
-    margin: 4rem -4.8rem 0 0;
+    margin: 3rem -4.8rem 0 0;
   }
 
   .gh-rows .gh-card.featured:nth-child(even of .featured) .gh-image-band {
@@ -7480,15 +7491,15 @@ body .gh-topic-grid.gh-topic .gh-rows > .gh-card.featured {
 
 @media screen and (min-width: 1280px) {
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-title {
-    font-size: 4.2rem;
+    font-size: 3.4rem;
   }
 
   .gh-topic.gh-topic-grid .gh-rows .gh-card.featured .gh-card-wrapper {
-    padding: 4.4rem 4.8rem 4rem;
+    padding: 3.4rem 3.8rem 3rem;
   }
 
   .gh-seal {
-    left: 4.8rem;
+    left: 3.8rem;
   }
 }
 
