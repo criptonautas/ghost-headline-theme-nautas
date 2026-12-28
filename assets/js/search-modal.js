@@ -1290,9 +1290,10 @@
                 if (cfg.videosCollection) {
                     semantic(params[cfg.videosCollection], semanticOn && cfg.semanticVideos, 0.5, 0.62);
                 }
-                // shortcut: not measured yet - tune like the ones above once the collection has content.
+                // Mostly English: below 0.9, "privacidad" led with a screen of Spanish pages only.
+                // Related pages sat at 0.41-0.50; past that, unrelated ones came up.
                 if (cfg.mushinCollection) {
-                    semantic(params[cfg.mushinCollection], semanticOn && cfg.semanticMushin, 0.5, 0.5);
+                    semantic(params[cfg.mushinCollection], semanticOn && cfg.semanticMushin, 0.9, 0.5);
                 }
                 return params;
             })()
