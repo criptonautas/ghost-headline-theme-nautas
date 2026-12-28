@@ -6043,58 +6043,119 @@ html.no-infinite-scroll .pagination {
   grid-column: full;
 }
 
-/* No scroll shadows: drawn at the box's edge (800px wide, past a narrow
-   table's rows) and in white, they showed as a stray shadow in light and
-   white bars in dark. The table still scrolls sideways. Ghost's shared
-   content.css sets them; these rules undo it. */
+/* Tables: the post cards' ink frame, corners and hard shadow, violet header.
+   Cells wrap, so the table keeps to the column instead of scrolling. This
+   undoes Ghost's shared content.css (nowrap, scroll shadows). Tables pasted
+   as HTML (/dinero) bring light colours, padding and collapsed borders
+   inline: only the important flag outranks them. */
 .gh-content table:not(.gist table) {
-  -webkit-overflow-scrolling: touch;
   background: none;
-  border-collapse: collapse;
+  border: 2px solid var(--color-base);
+  border-collapse: separate !important;
+  border-radius: 1rem;
   border-spacing: 0;
-  display: inline-block;
+  box-shadow: var(--cn-shadow);
+  display: table;
   font-family: var(--font-sans);
-  font-size: 1.6rem;
+  font-size: 1.6rem !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
   max-width: 100%;
-  overflow-x: auto;
   vertical-align: top;
-  white-space: nowrap;
-  width: auto;
+  white-space: normal;
+  width: 100%;
 }
 
-.gh-content table:not(.gist table) td:is(:first-child, :last-child) {
-  background-image: none;
+.gh-content table:not(.gist table) :is(td, th) {
+  background-image: none !important;
+  border: 0 solid var(--cn-ui-line) !important;
+  hyphens: manual;
+  overflow-wrap: normal;
+  padding: 1.1rem 1.6rem !important;
+  text-align: left;
+  text-wrap: pretty;
+  vertical-align: top;
+  word-break: normal;
+}
+
+.gh-content table:not(.gist table) td {
+  border-top-width: 1px !important;
+}
+
+.gh-content table:not(.gist table) :is(td, th)+:is(td, th) {
+  border-left-width: 1px !important;
+}
+
+.gh-content table:not(.gist table) td:first-child {
+  font-weight: 600;
+}
+
+.gh-content table:not(.gist table) tr:nth-child(even) td {
+  background-color: var(--cn-ui-soft);
 }
 
 .gh-content table:not(.gist table) th {
-  background-color: var(--cn-ui-soft);
-  color: var(--color-base);
+  background: var(--cn-violeta-fill) !important;
+  color: var(--cn-on-violeta);
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.2px;
-  text-align: left;
+  padding-block: 1.6rem !important;
   text-transform: uppercase;
+  vertical-align: middle;
 }
 
-.gh-content table:not(.gist table) td,
-.gh-content table:not(.gist table) th {
-  border: 1px solid var(--cn-ui-line);
-  padding: 6px 12px;
+/* The corner cells follow the frame's inner curve. */
+.gh-content table:not(.gist table)> :first-child>tr:first-child> :first-child {
+  border-top-left-radius: calc(1rem - 2px);
 }
 
-/* Tables pasted as HTML bring light colours inline (/dinero: #f7f7f8 headers,
-   #d9d9de rules), unreadable in dark: only the important flag outranks them. */
-.gh-content table:not(.gist table) :is(td, th)[style] {
-  border-color: var(--cn-ui-line) !important;
+.gh-content table:not(.gist table)> :first-child>tr:first-child> :last-child {
+  border-top-right-radius: calc(1rem - 2px);
 }
 
-/* Their 15px too: the Markdown tables' size, a step under the paragraphs. */
-.gh-content table:not(.gist table)[style] {
-  font-size: 1.6rem !important;
+.gh-content table:not(.gist table)> :last-child>tr:last-child> :first-child {
+  border-bottom-left-radius: calc(1rem - 2px);
 }
 
-.gh-content table:not(.gist table) th[style] {
-  background: var(--cn-ui-soft) !important;
+.gh-content table:not(.gist table)> :last-child>tr:last-child> :last-child {
+  border-bottom-right-radius: calc(1rem - 2px);
+}
+
+@media (max-width: 767px) {
+  .gh-content table:not(.gist table) {
+    font-size: 1.4rem !important;
+  }
+
+  .gh-content table:not(.gist table) :is(td, th) {
+    padding: 0.9rem 0.8rem !important;
+  }
+
+  .gh-content table:not(.gist table) th {
+    font-size: 1.1rem;
+    letter-spacing: 0;
+    padding-block: 1.3rem !important;
+  }
+
+  /* Four columns up: scrolls sideways, only if a word cannot fit. */
+  .gh-content table:not(.gist table):has(tr > :nth-child(4)) {
+    display: block;
+    overflow-x: auto;
+    width: fit-content;
+  }
+
+  /* Five columns up: a step smaller, to fit. */
+  .gh-content table:not(.gist table):has(tr > :nth-child(5)) {
+    font-size: 1.2rem !important;
+  }
+
+  .gh-content table:not(.gist table):has(tr > :nth-child(5)) :is(td, th) {
+    padding-inline: 0.4rem !important;
+  }
+
+  .gh-content table:not(.gist table):has(tr > :nth-child(5)) th {
+    font-size: 1rem;
+  }
 }
 
 .gh-content .kg-nested-list-item {
