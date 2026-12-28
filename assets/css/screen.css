@@ -4550,8 +4550,10 @@ code {
   font-size: 1.5rem;
 }
 
-html[data-theme="dark"] code {
-  color: var(--color-bg);
+/* The shared assets' near-white chip glared in dark, like a highlighter. */
+html[data-theme="dark"] :is(pre, :not(pre) > code) {
+  background-color: var(--cn-ui-surface);
+  box-shadow: inset 0 0 0 1px var(--cn-ui-line);
 }
 
 /* Code no larger than the text around it: a scrollbar only when a line
@@ -6056,7 +6058,7 @@ html.no-infinite-scroll .pagination {
   border-spacing: 0;
   box-shadow: var(--cn-shadow);
   display: table;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1.6rem !important;
   font-variant-numeric: tabular-nums;
   line-height: 1.45;
@@ -6086,8 +6088,9 @@ html.no-infinite-scroll .pagination {
   border-left-width: 1px !important;
 }
 
-.gh-content table:not(.gist table) td:first-child {
-  font-weight: 600;
+/* Labels pasted in bold read as headings: the header row is the only one. */
+.gh-content table:not(.gist table) td:first-child strong {
+  font-weight: inherit;
 }
 
 .gh-content table:not(.gist table) tr:nth-child(even) td {
@@ -6097,11 +6100,13 @@ html.no-infinite-scroll .pagination {
 .gh-content table:not(.gist table) th {
   background: var(--cn-violeta-fill) !important;
   color: var(--cn-on-violeta);
-  font-size: 1.2rem;
+  font-family: var(--gh-font-heading);
+  font-size: 1.7rem;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   padding-block: 1.6rem !important;
-  text-transform: uppercase;
+  text-transform: none;
   vertical-align: middle;
 }
 
@@ -6132,8 +6137,7 @@ html.no-infinite-scroll .pagination {
   }
 
   .gh-content table:not(.gist table) th {
-    font-size: 1.1rem;
-    letter-spacing: 0;
+    font-size: 1.5rem;
     padding-block: 1.3rem !important;
   }
 
@@ -6150,11 +6154,11 @@ html.no-infinite-scroll .pagination {
   }
 
   .gh-content table:not(.gist table):has(tr > :nth-child(5)) :is(td, th) {
-    padding-inline: 0.4rem !important;
+    padding-inline: 0.3rem !important;
   }
 
   .gh-content table:not(.gist table):has(tr > :nth-child(5)) th {
-    font-size: 1rem;
+    font-size: 1.2rem;
   }
 }
 
