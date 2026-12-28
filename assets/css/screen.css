@@ -4554,6 +4554,7 @@ code {
 html[data-theme="dark"] :is(pre, :not(pre) > code) {
   background-color: var(--cn-ui-surface);
   box-shadow: inset 0 0 0 1px var(--cn-ui-line);
+  color: var(--color-base);
 }
 
 /* Code no larger than the text around it: a scrollbar only when a line
