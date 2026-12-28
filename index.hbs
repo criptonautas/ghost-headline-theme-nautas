@@ -5,7 +5,7 @@
     Page 1 opens with the feature image of the Ghost page "blog", when there
     is one (its own URL is taken by this route, so it shows only here), then
     the forum and the level pills over every post, newest first. Featured
-    posts are the landing's (home.hbs), not repeated here. --}}
+    posts take a whole row in their place by date (.gh-rows, as on tags and authors). --}}
 {{!-- This route has no Ghost page or context to take them from. Page 1 only. --}}
 {{^if pagination.prev}}
 {{#contentFor "title"}}{{t "Criptonautas blog: crypto, trading and privacy"}}{{/contentFor}}
@@ -41,9 +41,9 @@
         {{/if}}
 
         <div class="gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
-            <div class="gh-topic-content gh-feed">
+            <div class="gh-topic-content gh-feed gh-rows">
                 {{#foreach posts}}
-                    {{> "loop-grid" has_large_post=false}}
+                    {{> "loop-grid" has_large_post=false rows=true}}
                     {{#has number="4"}}{{^is "paged"}}{{> "community-related" strip=true}}{{/is}}{{/has}}
                     {{!-- The newest videos, four posts after the community (it leads), as
                         page 1 ends: posts_per_page is 8, four full rows of two. --}}

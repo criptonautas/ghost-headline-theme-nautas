@@ -7321,7 +7321,7 @@ button.gh-author-social-link {
   margin-top: var(--page-gap);
 }
 
-/* Featured rows (.gh-rows: more articles, tags, authors): a post starred in
+/* Featured rows (.gh-rows: blog, more articles, tags, authors): a post starred in
    Ghost takes a whole row, its picture behind the edge of a text panel, on the
    left and on the right in turn. Dense, so the cards after it fill the row it
    left short. */
