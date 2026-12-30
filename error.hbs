@@ -12,16 +12,22 @@
 <h1>{{ t "Somebody turned off" }}</h1>
 <p>{{ t "Please check our last articles" }}
 		</p></div>
-        {{!-- The latest posts as /blog lists them (index.hbs). --}}
-        <section class="gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
-            <div class="gh-topic-content">
-                {{#get "posts" include="tags,authors" limit="6"}}
-                    {{#foreach posts}}
-                        {{> "loop-grid" has_large_post=false}}
-                    {{/foreach}}
-                {{/get}}
-            </div>
-        </section>
+        {{!-- The latest posts as /blog lists them (index.hbs): the community beside
+            them from 1200px, below that as a strip after the fourth, and the videos. --}}
+        <div class="gh-with-sidebar">
+            <section class="gh-with-sidebar-main gh-topic gh-topic-grid gh-topic-grid-item gh-listing">
+                <div class="gh-topic-content gh-feed gh-rows">
+                    {{#get "posts" include="tags,authors" limit="6"}}
+                        {{#foreach posts}}
+                            {{> "loop-grid" has_large_post=false rows=true}}
+                            {{#has number="4"}}{{> "community-related" strip=true}}{{/has}}
+                            {{#if @last}}{{> "channel-videos"}}{{/if}}
+                        {{/foreach}}
+                    {{/get}}
+                </div>
+            </section>
+            {{> "community-sidebar"}}
+        </div>
     </div>
 </main>
 
